@@ -112,7 +112,7 @@ Leia `/hyperframes`, `/hyperframes-core`, `/hyperframes-animation`, `/hyperframe
 
 ### Exportação Final (quando o usuário aprovar)
 ```bash
-npx --yes hyperframes render projects/<nome>/hf-16x9 -o projects/<nome>/render/<nome>-final.mp4
+npx --yes hyperframes render projects/<nome>/hf-16x9 -o projects/<nome>/renders/<nome>_final.mp4
 ```
 Entregue o link clicável do vídeo pronto (e do arquivo de legenda pro YouTube, se houver) em uma mensagem curta.
 
@@ -125,3 +125,19 @@ Entregue o link clicável do vídeo pronto (e do arquivo de legenda pro YouTube,
 - **`threejs-skills`:** elementos, gráficos e vinhetas 3D dentro do HyperFrames.
 - **`matt-j-penny/storyboard`:** gerar quadros estáticos de storyboard antes de animar motions complexos.
 - **`matt-j-penny/rough-cut`:** técnicas extras de decupagem para talking-head.
+
+---
+
+## Fluxo Integrado da LADES (Narração por IA, Motion 60fps e SFX Reais)
+
+Use estas integrações nos bastidores sempre que o projeto envolver criação do zero, narração por IA ou camada de efeitos sonoros:
+
+1. **Narração por IA (`scripts/narrate.py`):**
+   - Antes de gerar narração com Gemini 3.1 Flash TTS (`--engine gemini`, padrão), verifique se `GEMINI_API_KEY` está preenchida no `.env` na raiz.
+   - Se o script retornar `[ACTION_REQUIRED]` (chave vazia/ausente), **peça ao usuário em português simples** para colar sua chave gratuita do Google AI Studio (`https://aistudio.google.com/`) no arquivo `.env` — ou ofereça gerar imediatamente com o fallback gratuito sem chave (`--engine edge`, vozes neurais PT-BR como `pt-BR-AntonioNeural` / `pt-BR-FranciscaNeural`, com `--srt` opcional) ou usar gravação humana em `projects/<nome>/raw/`.
+2. **Motion Graphics 60fps (PromptMotion + HyperFrames):**
+   - Combine as regras das skills `motion-designer`, `kinetic-typography`, `launch-film`, `session-story` e `interactive-explainer` em `.agents/skills/`: animações puras `f(t)` a 60fps com física de mola analítica (*springs*), sem *frame-delta*, fontes com `@font-face` ou `system-ui`/`ui-monospace, monospace` e `data-layout-allow-overflow` em fundos decorativos.
+3. **Efeitos Sonoros Reais (`scripts/fetch_sfx.py` + `real-sfx` + Earshot MCP):**
+   - Use a biblioteca CC0 local em `sfx/` (expanda sob demanda com `.\.venv\Scripts\python.exe scripts/fetch_sfx.py --query "<termo>" --limit 3` e reindexe com `build_index.py`).
+   - Extraia os tempos exatos da composição com `.agents/skills/real-sfx/scripts/from_hyperframes.py` e mixe no vídeo final em `-14 LUFS` com `mix.py`.
+   - Para efeitos sob medida (cliques, impactos leves, foley), use o servidor MCP **`earshot`** (`make`), respeitando estritamente os temas válidos (`soft`, `glass`, `wood`, `felt`, `tine`, `metal`, `electric`, `digital`, `retro`).

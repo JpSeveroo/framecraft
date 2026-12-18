@@ -1,12 +1,24 @@
+# Ignore file
+.env
 .venv/
 __pycache__/
 *.pyc
 .DS_Store
 node_modules/
 
-# Projetos e arquivos pesados de mídia gerados localmente
+# Skills externas e caches locais (instalados por scripts/setup.ps1 ou gerados por CLI)
+.agents/skills/
+.claude/
+.impeccable/
+
+# Biblioteca local de efeitos sonoros CC0 (baixada por scripts/fetch_sfx.py)
+sfx/
+
+# Projetos locais e arquivos pesados de mídia (preserva apenas projects/_template/)
 projects/*
 !projects/.gitkeep
+!projects/_template/
+!projects/_template/**
 *.mp4
 *.mov
 *.mkv

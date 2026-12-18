@@ -1,17 +1,21 @@
 # Piso de Qualidade (Anti-AI-Slop)
 
-Regras técnicas e editoriais fixas que toda edição deve respeitar — independente da identidade visual do canal do aluno.
+Regras técnicas e editoriais fixas que todo vídeo da **LADES** (Liga Acadêmica de Desenvolvimento e Engenharia de Software) deve respeitar — independente da identidade visual preenchida em `brand/channel-style.md`.
 
-1. **Zero erro no HyperFrames:** `npx hyperframes check --json` deve passar sem erros antes de renderizar.
-2. **Legibilidade garantida:** texto mínimo de `26px` em 1080p; conteúdo principal dentro de `90%` (action-safe) e textos/legendas dentro de `80%` (title-safe) — nunca competir com a barra de progresso do player do YouTube.
-3. **100% determinístico:** sem `Math.random()`, `Date.now()` ou `repeat: -1` solto; qualquer micro-tremor usa semente fixa.
+1. **Zero erro no HyperFrames:** `npx hyperframes check --json` deve passar com **0 erros** antes do render final. Use apenas fontes com `@font-face` declarado ou pilhas seguras (`system-ui` e `ui-monospace, monospace`) e marque elementos decorativos de fundo com `data-layout-allow-overflow`.
+2. **Legibilidade e contraste WCAG AA:** texto mínimo de `26px` em 1080p; contraste validado pelo pass do HyperFrames; conteúdo principal dentro de `90%` (*action-safe*) e textos/legendas dentro de `80%` (*title-safe*) — nunca colidir com botões/barras do player (YouTube, Reels, Shorts, TikTok).
+3. **100% determinístico a 60fps:** toda animação computada como função pura do tempo `f(t)` com física de mola analítica (*springs*); sem `Math.random()`, `Date.now()`, `repeat: -1` solto ou acúmulo de *frame-delta*.
 4. **Sem "legenda de IA" (Anti-Slop):**
-   - Nada de caixinhas genéricas com *eyebrow/kicker* ("PASSO 1 · ORGANIZAÇÃO"), subtítulo explicativo repetindo o que você já falou, selo redundante ou pilha de chips.
-   - Ação que a gravação de tela já mostra (clicar em botão, abrir menu, digitar) vira **zoom real na tela**, nunca lower-third nem texto por cima.
-   - Texto na tela só existe para o que a gravação **não** mostra (uma frase-chave, um número com fonte, ou um cartão de capítulo curto de `2.0–2.5s` em corte seco).
-5. **Enquadramento real de zoom:** todo zoom na gravação de tela mostra a **cadeia inteira da ação** (gatilho + resultado juntos), com coordenadas conferidas em quadro real com grade — e nunca deixa a bolinha da câmera cobrir o assunto do zoom nem exibe borda vazia fora do 16:9.
-6. **Enquadramento natural da câmera (bolha circular):** usar recorte aberto (`circle(520px at 50% 50%)` em 1080p = ~96% da altura da webcam) mostrando cabeça + ombros com respiro natural — nunca dar zoom apertado só no rosto.
-7. **Produto real intacto:** quando o vídeo mostra um software/site real, mostrar a interface real dele (sem redesenhar em card fictício).
-8. **Ritmo vivo (Regra dos 2 segundos em motions):** nenhuma animação/motion fica congelada na tela por mais de `2.0s` (validar com `scripts/check_parado.py <mp4>`).
-9. **Conferência visual obrigatória:** antes do render final do MP4, gerar snapshots (`npx hyperframes snapshot --at ...`) nos momentos-chave e inspecionar visualmente o `contact-sheet.jpg`.
-10. **Decupagem auditada (sem erros de fala nem pausas mortas):** antes de rodar `apply_cuts.py`, passar `cuts.json` pelo `scripts/audit_cuts.py` — revisar cada repetição/gaguejo apontado e aparar qualquer silêncio residual ≥ `0.38s` (`--auto-trim-silences --max-silence 0.38 --pad 0.09`). Silêncio com ação na tela (esperar carregar ou digitar calado) também sai, salvo pedido explícito do usuário.
+   - Nada de caixinhas genéricas com *eyebrow/kicker* redundante ("PASSO 1 · INTRODUÇÃO"), subtítulo repetindo o que a narração já falou ou pilha de chips decorativos.
+   - Ação que uma gravação de tela já mostra (clicar, abrir menu, digitar) vira **zoom real na tela**, nunca texto por cima.
+   - Texto na tela só existe para reforçar o que a imagem **não** diz sozinha (frase-chave, dado/data/local, cartão de capítulo curto de `2.0–2.5s`).
+5. **Enquadramento real de zoom e câmera:** zooms mostram gatilho + resultado sem borda vazia fora do 16:9/9:16; câmera separada em bolha circular usa recorte aberto (`circle(520px at 50% 50%)` em 1080p) mostrando cabeça + ombros com respiro natural.
+6. **Produto/interface real intacta:** quando o vídeo mostrar um software, site ou material real da LADES, exibir o material real em `assets/` (sem redesenhar em card fictício).
+7. **Ritmo vivo (Regra dos 2 segundos em motions):** nenhuma cena/motion fica congelada por mais de `2.0s` — validar com `.\.venv\Scripts\python.exe scripts/check_parado.py <video.mp4>`.
+8. **Conferência visual obrigatória:** gerar snapshots / contact sheet dos momentos-chave e inspecionar visualmente antes do render/entrega final.
+9. **Decupagem auditada (para gravações próprias):** passar `cuts.json` por `scripts/audit_cuts.py` para remover gaguejos, regravações e silêncios residuais ≥ `0.38s` (`--auto-trim-silences --max-silence 0.38 --pad 0.09`).
+10. **Padrão de áudio e SFX:**
+    - Mixagem final nivelada em **`-14 LUFS`** com *true peak* ≤ `-1.0 dBTP` (sem clipping).
+    - Trilha sonora (quando houver) sempre com *ducking* automático sob a voz.
+    - Preferir efeitos sonoros reais CC0 de `sfx/` sincronizados com `real-sfx` (`from_hyperframes.py` + `mix.py`).
+    - Ao gerar efeitos sob medida pelo **Earshot MCP** (`make`), usar estritamente um dos **9 temas válidos**: `soft`, `glass`, `wood`, `felt`, `tine`, `metal`, `electric`, `digital`, `retro` (temas fora dessa lista, como `"studio"`, retornam erro de validação).

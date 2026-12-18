@@ -1,132 +1,122 @@
-# Antigravity Video Editor — Edite qualquer vídeo conversando com a IA
+# FrameCraft — Estúdio de Produção e Edição de Vídeos (LADES)
 
-Um pacote de skills e um método **100% local e gratuito** (Mac, Windows e Linux) pensado para iniciantes editarem **vídeos de YouTube, vlogs, gameplays, aulas, tutoriais, Reels/Shorts/TikTok e motion graphics** — e revisarem tudo visualmente pelo **HyperFrames**.
+Repositório oficial da **LADES — Liga Acadêmica de Desenvolvimento e Engenharia de Software** para **produção, animação 60fps, narração e edição de vídeos** construído nativamente para o **Google Antigravity** — 100% local, open-source e **sem APIs pagas**.
 
-Sem mensalidade, sem pagar API, com **visual neutro e limpo por padrão** (fácil de adaptar à sua identidade ou a qualquer referência) e sem precisar aprender ferramentas complicadas.
-
----
-
-## Como funciona (3 passos simples)
-
-1. **Instale em 1 frase:** abra o Antigravity (ou Claude Code, Cursor, Codex) numa pasta e mande:
-   > `Instale as skills e o ambiente deste repositório: https://github.com/guilhermelaz/antigravity-video-editor`
-2. **Coloque sua gravação na pasta `projects/meu-video/raw/`** *(se gravar tela/jogo e câmera em arquivos separados no OBS ou no [OpenScreen](https://github.com/getopenscreen/openscreen), a IA consegue alternar entre câmera em tela cheia e bolha circular automaticamente!).*
-3. **Converse com a IA em português normal:** ela corta pausas e erros de fala, cria motion graphics sob medida, aplica zooms reais, ajusta o som e **abre a prévia no HyperFrames** para você assistir, pedir ajustes no chat e só depois exportar o vídeo pronto.
+> **Como funciona o custo zero:**
+> Toda a orquestração e edição acontece dentro do próprio **Google Antigravity** (usando o plano/disponibilidade da sua conta no Antigravity), combinada com ferramentas locais gratuitas (FFmpeg, HyperFrames, `faster-whisper`, Earshot MCP, `real-sfx`, Openverse/Kenney CC0 e `edge-tts`). Para narração mais expressiva com **Gemini 3.1 Flash TTS**, basta colar uma **chave gratuita opcional** do Google AI Studio no arquivo `.env`.
 
 ---
 
-## Para quais tipos de vídeo funciona?
+## Arquitetura da Stack
 
-- **YouTube geral / Talking Head:** cortes dinâmicos, alternância suave de plano nos cortes, motion graphics explicativos (comparativos, gráficos, diagramas, tipografia cinética) e trilha com *ducking*.
-- **Vlogs & Lifestyle:** limpa tropeços sem cortar o clima/paisagens, trilha suave com som ambiente preservado e títulos limpos.
-- **Gameplays & Reações:** tira tempos mortos mantendo jogadas e reações, zooms rápidos na facecam e extração rápida dos melhores clipes para Shorts/Reels/TikTok.
-- **Aulas & Tutoriais de Tela:** câmera dinâmica (tela cheia na abertura/fechamento + bolha circular aberta na demonstração), capítulos curtos e zooms reais nos cliques importantes.
-- **Vídeos Curtos Verticais (`9:16`):** Reels, Shorts e TikTok do zero ou cortados automaticamente a partir de um vídeo longo, com legenda animada na tela.
-- **Motion Graphics sob medida:** comparativos, barras de dados, diagramas animados, 3D opcional e adaptação a qualquer vídeo de referência que você mandar.
-
----
-
-## Exemplos do que falar no chat
-
-- **Editar um vídeo de YouTube / Vlog / Gameplay:**
-  > *"Edite o vídeo em `projects/meu-video/raw/`. Tira as partes mortas e erros de fala, cria uns motions limpos nos pontos principais, coloca música de fundo baixinha e abre a prévia pra eu revisar."*
-- **Editar uma aula / tutorial (tela + câmera separadas):**
-  > *"Edite `projects/aula-01/raw/screen.mp4` e `cam.mp4`. Abre e fecha comigo em tela cheia, bolha circular durante a aula, zooms nos cliques importantes e legenda só como arquivo pro YouTube."*
-- **Editar no estilo da SUA referência:**
-  > *"Edite `projects/meu-video/raw/video.mp4` usando a cor verde-esmeralda de destaque (ou usando este vídeo/print aqui como referência de estilo)."*
-- **Tirar cortes verticais (`9:16`) de um vídeo longo:**
-  > *"Escolhe os 3 melhores trechos desse vídeo de 35 a 55 segundos e transforma em Reels/Shorts com legenda na tela."*
-- **Pedir ajustes depois de assistir à prévia no HyperFrames:**
-  > *"Tira o zoom em 01:40, troca o título do capítulo 2 para 'Como funciona' e abaixa um pouco a música."*
-
----
-
-## 🤖 Para Agentes de IA (Instruções de Instalação Automática)
-
-> **Se o usuário passou este link dizendo "instale essas skills" ou "configure este editor", execute os passos abaixo automaticamente (sem usar jargão técnico na conversa com o usuário):**
->
-> 1. **Obter o projeto / skills:**
->    - Se o usuário ainda não estiver dentro deste repositório clonado, clone-o (`git clone https://github.com/guilhermelaz/antigravity-video-editor.git`) **ou** instale via CLI com `npx --yes skills add guilhermelaz/antigravity-video-editor -y`.
-> 2. **Verificar pré-requisitos** (`ffmpeg`, `ffprobe`, `node`, `npx`, `uv` ou `python`):
->    - **macOS:** `brew install ffmpeg node uv`
->    - **Windows:** `winget install -e --id Gyan.FFmpeg OpenJS.NodeJS.LTS astral-sh.uv`
->    - **Linux (Ubuntu/Debian):** `sudo apt install -y ffmpeg nodejs npm` + `curl -LsSf https://astral.sh/uv/install.sh | sh`
-> 3. **Configurar o ambiente local + skills complementares:**
->    - **macOS / Linux:** `chmod +x scripts/setup.sh && ./scripts/setup.sh --with-extra-skills`
->    - **Windows (PowerShell):** `.\scripts\setup.ps1 -WithExtraSkills`
-> 4. **Validar silenciosamente** (`ffmpeg -version`, `npx --yes hyperframes --version`, e `import faster_whisper` no `.venv`).
-> 5. **Responder ao usuário em português simples:** *"Tudo instalado e pronto! Agora é só colocar o seu vídeo na pasta `projects/meu-video/raw/` e me dizer o que vamos editar (YouTube, vlog, gameplay, aula ou Reels/Shorts)."*
-
----
-
-<details>
-<summary><strong>🔧 Bastidores técnicos (instalação manual, skills incluídas e estrutura de pastas)</strong></summary>
-
-### Instalação via `npx skills add`
-```bash
-npx skills add guilhermelaz/antigravity-video-editor
-```
-
-### Instalação Manual
-
-**macOS:**
-```bash
-brew install ffmpeg node uv
-git clone https://github.com/guilhermelaz/antigravity-video-editor.git
-cd antigravity-video-editor
-chmod +x scripts/setup.sh
-./scripts/setup.sh --with-extra-skills
-```
-
-**Windows (PowerShell):**
-```powershell
-winget install -e --id Gyan.FFmpeg
-winget install -e --id OpenJS.NodeJS.LTS
-winget install -e --id astral-sh.uv
-# Feche e reabra o terminal após instalar
-git clone https://github.com/guilhermelaz/antigravity-video-editor.git
-cd antigravity-video-editor
-.\scripts\setup.ps1 -WithExtraSkills
-```
-
-### Skills complementares incluídas (`--with-extra-skills`)
-
-| Skill | Repositório | Para que serve |
+| Camada | Ferramentas & Skills | Papel no fluxo |
 | :--- | :--- | :--- |
-| **video-editor-method** | *(este repositório)* | Guia completo de edição geral + motion graphics (FFmpeg + faster-whisper + HyperFrames) |
-| **claude-video (`/watch`)** | `bradautomates/claude-video` | Permite à IA assistir vídeos brutos/gameplays/vlogs/referências e revisar o render |
-| **cinematic-skills** | `AustinZ21/cinematic-skills` | Direção de câmera cinematográfica e parallax 3D em imagens estáticas |
-| **rea-video** | `JuneYaooo/rea-video` | Engenharia reversa de vídeos de referência (`VIDEO.md`) |
-| **threejs-skills** | `CloudAI-X/threejs-skills` | Elementos e gráficos 3D dentro do HyperFrames |
-| **storyboard** | `matt-j-penny/storyboard` | Planeja motions em quadros estáticos revisáveis antes de animar |
-| **rough-cut** | `matt-j-penny/rough-cut` | Técnicas extras de corte para talking-head |
+| **Orquestração & Edição** | **Google Antigravity** + `.agent/skills/video-editor-method` + `rough-cut` + `storyboard` + `rea-video` + `watch` | Conduz o vídeo em português no chat, decupa gravações, analisa referências e coordena todas as etapas. |
+| **Motion Graphics 60fps** | **HyperFrames** (`npx hyperframes`) + **PromptMotion** (`motion-designer`, `kinetic-typography`, `launch-film`, `session-story`, `interactive-explainer`) + `threejs-*` + `shot-director` / `still-to-film` | Renderiza composições 1080p (16:9 ou 9:16) a 60fps determinísticos com física de mola analítica (*springs*), contraste WCAG AA e prévia interativa. |
+| **Transcrição & Cortes** | **FFmpeg / FFprobe** + **`faster-whisper`** (local na `.venv`) + `scripts/transcribe.py`, `audit_cuts.py`, `apply_cuts.py`, `reframe.py`, `check_parado.py` | Transcreve fala em PT-BR palavra por palavra, remove silêncios/gaguejos e aplica cortes exatos sincronizados. |
+| **Narração por IA** | **`scripts/narrate.py`** — **Gemini 3.1 Flash TTS** (padrão via chave gratuita `.env`) + **fallback `edge-tts`** (sem API key, PT-BR + `.srt`) | Gera narrações expressivas em português brasileiro ou trabalha diretamente com voz humana real em `raw/`. |
+| **Efeitos Sonoros (SFX)** | **`scripts/fetch_sfx.py`** (Openverse Freesound CC0 + Kenney.nl CC0) + **`real-sfx`** (`from_hyperframes.py` + `mix.py`) + **Earshot MCP** (`earshot.exe mcp`) | Sincroniza efeitos sonoros reais quadro a quadro nas transições, cria foley/UI sob medida via MCP e normaliza em `-14 LUFS`. |
 
-> **Ferramentas extras opcionais:**
-> - **[OpenScreen](https://github.com/getopenscreen/openscreen):** gravador de tela gratuito e open-source (Mac, Windows, Linux).
-> - **[RobustVideoMatting](https://github.com/PeterL1n/RobustVideoMatting):** remoção de fundo da câmera sem chroma key (requer GPU/PyTorch).
+---
 
-### Estrutura do Repositório
+## Mapa de Pastas do Repositório
 
 ```text
-├── README.md                          # Guia amigável + instalação automática por IA
-├── LICENSE                            # Licença MIT
-├── brand/
-│   ├── piso.md                        # Piso de qualidade anti-AI-slop
-│   └── channel-style.md               # Tema neutro padrão (Preto Cinema / Estúdio Claro / Carvão Quente)
-├── scripts/
-│   ├── setup.sh / setup.ps1           # Instaladores Mac/Linux e Windows
-│   ├── transcribe.py                  # Transcrição local word-level + silêncios
-│   ├── audit_cuts.py                  # Auditoria de repetições e silêncios >= 0.38s
-│   ├── apply_cuts.py                  # Cortes sincronizados + voz -14 LUFS + SRT
-│   ├── reframe.py                     # Recorte 16:9 → 9:16
-│   ├── inject_captions.py             # Legendas dinâmicas no HyperFrames
-│   └── check_parado.py                # Detector de trecho estático > 2s em motions
-├── templates/
-│   ├── youtube-16x9/index.html        # Template horizontal neutro
-│   └── shorts-9x16/index.html         # Template vertical neutro
-├── skills/video-editor-method/        # Pacote autocontido (npx skills add)
-├── .agent/skills/video-editor-method/ # Descoberta automática no Antigravity
-└── projects/                          # Vídeos locais (ignorado no git)
+.
+├── README.md                              # Este guia geral
+├── .env.example                           # Modelo de configuração da GEMINI_API_KEY gratuita (versionado)
+├── .env                                   # Sua chave local (ignorado no Git)
+├── .gitignore                             # Mantém mídia pesada, .env, .venv, sfx e .agents/skills fora do Git
+├── skills-lock.json                       # Lockfile de skills base restauradas via npx skills
+│
+├── brand/                                 # Identidade visual e regras editoriais da LADES (preencher cores/logos)
+│   ├── channel-style.md                   # Template de cores, tipografia, tom de voz e formatos
+│   ├── piso.md                            # Piso fixo de qualidade anti-AI-slop (60fps, -14 LUFS, WCAG AA)
+│   └── logos/                             # Logos oficiais da LADES (.svg / .png)
+│
+├── docs/                                  # Manuais passo a passo para qualquer membro da LADES
+│   ├── 01-instalacao.md                   # Instalação do zero no Windows
+│   ├── 02-video-do-zero.md                # Cenário A: criar vídeo 100% do zero
+│   ├── 03-editar-gravacao.md              # Cenário B: editar gravação própria (câmera/tela)
+│   ├── 04-narracao-e-sfx.md               # Narração (Gemini TTS / edge-tts / voz real) + SFX + Earshot
+│   └── 05-prompts-prontos.md              # Prompts prontos copiar-e-colar para o chat do Antigravity
+│
+├── references/                            # Referências globais reutilizáveis da liga (opcional)
+├── templates/                             # Templates base HyperFrames (16:9 e 9:16)
+├── scripts/                               # Utilitários locais (setup, narração, SFX, cortes, legendas)
+│   ├── setup.ps1                          # Instalador reprodutível em 1 comando no Windows
+│   ├── narrate.py                         # Gemini 3.1 Flash TTS + fallback edge-tts (+ .srt)
+│   ├── fetch_sfx.py                       # Download CC0 (Openverse Freesound + Kenney.nl)
+│   └── transcribe.py / audit_cuts.py / apply_cuts.py / reframe.py / inject_captions.py / check_parado.py
+│
+├── .agent/skills/video-editor-method/     # Skill principal do método (versionada no Git)
+├── .agents/skills/                        # Skills externas instaladas pelo setup.ps1 (ignorado no Git)
+├── sfx/                                   # Biblioteca local de SFX CC0 + catalog.json (ignorado no Git)
+├── .venv/                                 # Ambiente Python gerenciado via uv (ignorado no Git)
+│
+└── projects/                              # Um diretório por vídeo produzido (ignorado no Git, exceto _template/)
+    └── _template/                         # Modelo oficial para duplicar a cada novo vídeo
+        ├── raw/                           # Vídeos brutos e áudios gravados (câmera, tela, microfone)
+        ├── assets/                        # Imagens, prints, slides, gráficos, músicas e narrações
+        ├── references/                    # Vídeos ou prints de estilo/ritmo para o projeto
+        ├── work/                          # Arquivos intermediários (transcrição, cortes, cues, snapshots)
+        └── renders/                       # Vídeos finais exportados (.mp4) e legendas (.srt)
 ```
 
-</details>
+---
+
+## Início Rápido (Windows)
+
+```powershell
+# 1. Instale os pré-requisitos (se ainda não tiver) e reabra o terminal:
+winget install -e --id Git.Git OpenJS.NodeJS.LTS Gyan.FFmpeg astral-sh.uv
+
+# 2. Clone o repositório da LADES e entre na pasta:
+git clone https://github.com/JpSeveroo/framecraft.git
+cd framecraft
+
+# 3. Rode o instalador completo (cria .venv, instala skills, baixa SFX CC0 e configura MCP Earshot):
+.\scripts\setup.ps1
+
+# 4. Reinicie o Google Antigravity, abra esta pasta como workspace e comece a conversar no chat!
+```
+
+> **Antes do primeiro vídeo oficial:** preencha [brand/channel-style.md](brand/channel-style.md), coloque os logos em `brand/logos/` e (se quiser usar Gemini 3.1 Flash TTS) cole sua chave gratuita do Google AI Studio no `.env`.
+
+---
+
+## Guias Completos (`docs/`)
+
+| Guia | Quando ler |
+| :--- | :--- |
+| [01 — Instalação do Zero](docs/01-instalacao.md) | Primeira vez configurando o PC (Antigravity, `setup.ps1`, MCP `earshot`, `.env` e `brand/`). |
+| [02 — Vídeo 100% do Zero (Cenário A)](docs/02-video-do-zero.md) | Quando você **não tem gravação** e quer criar Reels, divulgação de evento ou explicativo animado só a partir de um briefing/roteiro. |
+| [03 — Editar Gravação Própria (Cenário B)](docs/03-editar-gravacao.md) | Quando você **já gravou câmera, tela ou cobertura** e quer decupagem automática, legendas, zooms, motions e áudio mixado. |
+| [04 — Narração e Efeitos Sonoros](docs/04-narracao-e-sfx.md) | Como configurar Gemini 3.1 Flash TTS, usar `edge-tts`, voz humana real, expandir `sfx/`, usar Earshot MCP e `real-sfx`. |
+| [05 — Biblioteca de Prompts Prontos](docs/05-prompts-prontos.md) | Prompts prontos copiar-e-colar para mandar direto no chat do Google Antigravity. |
+
+---
+
+## Roadmap / Melhorias Futuras
+
+Estes itens **não** estão instalados por padrão para manter o setup leve e compatível com notebooks de 4 GB de VRAM, mas estão mapeados para evolução futura:
+
+- **TTS 100% offline com Kokoro-82M:** adicionar engine `--engine kokoro` em `scripts/narrate.py` para síntese local sem internet (requer download de pesos locais e `espeak-ng`).
+- **Geração de B-rolls e cenas por IA (Fase 3 em nuvem / BYOK):**
+  - **`wide-trace/open-higgsfield` (BYOK via API):** geração de cenas sob demanda sem exigir GPU local de 24 GB+ VRAM.
+  - **ComfyUI em nuvem (ex.: RunPod) conectado por MCP:** ideal para máquinas com GPU dedicada ≤ 8 GB VRAM (como notebooks RTX 3050 de 4 GB).
+- **Automação de publicação:** templates de thumbnail em alta resolução (1280×720) e extração em lote de múltiplos cortes verticais a partir de palestras completas da liga.
+
+---
+
+## Créditos e Licenças Open-Source
+
+Este estúdio combina e adapta ferramentas abertas da comunidade — respeite a licença de cada projeto ao redistribuir:
+
+- **[guilhermelaz/antigravity-video-editor](https://github.com/guilhermelaz/antigravity-video-editor)** (MIT) — Base do método guiado de edição local no Antigravity e scripts de corte/transcrição.
+- **[HyperFrames](https://hyperframes.studio/)** — Motor de composição, prévia interativa, auditoria WCAG/layout e renderização 60fps.
+- **[PromptMotion](https://promptmotion.io/skills)** (CC0 / MIT / CC-BY) — Skills de motion graphics 60fps (`motion-designer`, `kinetic-typography`, `launch-film`, `session-story`, `interactive-explainer`).
+- **[Clipwing / real-sfx](https://github.com/Clipwing/skills)** (MIT / áudios `uisfx` CC0) — Extração de momentos do HyperFrames e mixagem frame-exact em `-14 LUFS`.
+- **[Leonxlnx / earshot](https://github.com/Leonxlnx/earshot)** — Geração e auditoria de efeitos sonoros sob medida via servidor MCP.
+- **[Openverse](https://openverse.org/) (Freesound CC0)** & **[Kenney.nl](https://kenney.nl/assets)** (CC0 1.0 Public Domain) — Efeitos sonoros reais livres para uso comercial e acadêmico sem atribuição obrigatória.
+- **FFmpeg**, **`faster-whisper`**, **`edge-tts`** e **Google GenAI SDK (`google-genai`)**.

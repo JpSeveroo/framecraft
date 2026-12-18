@@ -1,0 +1,103 @@
+# 05 — Biblioteca de Prompts Prontos (Google Antigravity)
+
+Copie um dos prompts abaixo, substitua o que estiver entre colchetes `[...]` e envie **diretamente no chat do Google Antigravity** com a pasta deste repositório aberta como workspace.
+
+---
+
+## (a) Reels / Shorts `9:16` criado 100% do zero
+
+```text
+Vamos criar um vídeo vertical 9:16 (1080x1920, 60fps, cerca de 35 segundos) do zero na pasta projects/[nome-do-projeto]/.
+
+Tema: [explique em 2 frases o assunto do Reels]
+Objetivo / CTA final: [ex.: "Siga a LADES e comente QUERO para receber o link"]
+Materiais de apoio: use a identidade em brand/channel-style.md, o logo em brand/logos/ e as imagens que coloquei em projects/[nome-do-projeto]/assets/.
+
+Regras:
+1. Primeiro me apresente o roteiro (com gancho forte nos primeiros 2 segundos) e o storyboard cena a cena para eu aprovar.
+2. Depois de aprovado, gere a narração em português brasileiro (tente Gemini 3.1 Flash TTS pelo .env; se estiver sem chave, me avise ou use edge-tts com voz pt-BR-AntonioNeural) e crie legendas dinâmicas dentro da área segura de Reels/Shorts.
+3. Anime no HyperFrames aplicando física de molas (PromptMotion), sem deixar a tela parada por mais de 2 segundos, e sincronize efeitos sonoros reais (sfx/ + real-sfx + Earshot MCP) nas transições principais.
+4. Abra a prévia no HyperFrames para eu revisar antes de renderizar o MP4 final em renders/.
+```
+
+---
+
+## (b) Vídeo de divulgação de evento da LADES
+
+```text
+Vamos produzir um vídeo de divulgação de evento para a LADES na pasta projects/[nome-do-evento]/.
+
+Formato: [escolha: 9:16 vertical para Instagram/TikTok OU 16:9 horizontal para YouTube/telão] em 1080p 60fps, duração entre [25 e 40] segundos.
+Dados obrigatórios do evento:
+- Nome: [Nome do Evento]
+- Data e horário: [DD/MM às HHh]
+- Local / formato: [Auditório X / Online via YouTube]
+- O que a pessoa vai aprender/ganhar: [3 tópicos curtos]
+- Inscrição / CTA: [Link na bio / QR Code em assets/qrcode.png]
+
+Materiais: use brand/channel-style.md, brand/logos/ e as fotos/artes em projects/[nome-do-evento]/assets/.
+
+Fluxo:
+1. Monte um roteiro objetivo (sem clichês genéricos) e um plano visual com cards animados com física de mola destacando data, tema e CTA.
+2. Me peça aprovação antes de gerar a narração e montar no HyperFrames.
+3. Use efeitos sonoros reais CC0 de sfx/ e um impacto/clique sob medida do Earshot MCP no encerramento com o logo da LADES, mixando tudo em -14 LUFS.
+4. Mostre a prévia no HyperFrames antes de exportar para projects/[nome-do-evento]/renders/.
+```
+
+---
+
+## (c) Explicativo técnico / acadêmico `16:9`
+
+```text
+Vamos criar um vídeo explicativo técnico/acadêmico em 16:9 (1920x1080, 60fps, duração de [60 a 90] segundos) na pasta projects/[nome-do-explicativo]/.
+
+Conceito a explicar: [ex.: "Como funciona o protocolo HTTP/3" ou "Introdução a Redes Neurais"]
+Público-alvo: [ex.: estudantes de graduação / iniciantes na área]
+Pontos-chave que precisam aparecer visualmente:
+1. [Ponto 1 / problema]
+2. [Ponto 2 / como funciona na prática]
+3. [Ponto 3 / exemplo real ou comparativo]
+
+Materiais extras: [se colocou diagramas, prints ou códigos em assets/, mencione aqui].
+
+Instruções:
+- Siga brand/channel-style.md e brand/piso.md (contraste WCAG AA, texto mínimo 26px, nada de tela congelada > 2s).
+- Use animações didáticas limpas em SVG/Canvas no HyperFrames (diagramas animados, setas, barras de dados ou vista explodida com as skills do PromptMotion).
+- Gere a narração didática em PT-BR com scripts/narrate.py e sincronize SFX sutis com real-sfx (--voice-safe) sem brigar com a voz.
+- Me mostre o roteiro e o plano visual primeiro; depois abra a prévia no HyperFrames para revisão.
+```
+
+---
+
+## (d) Edição de gravação própria (câmera, tela ou cobertura)
+
+```text
+Quero editar uma gravação própria que coloquei em projects/[nome-do-projeto]/raw/.
+
+Arquivos em raw/: [ex.: "video.mp4" OU "screen.mp4 + cam.mp4" OU "palestra.mp4 + mic.wav"]
+Materiais extras em assets/: [ex.: "fotos de cobertura e trilha.mp3" ou "nenhum"]
+Tipo e formato final: [ex.: "Aula técnica 16:9 para YouTube" OU "Cobertura de evento 9:16" OU "Talking head 16:9"]
+
+O que preciso:
+1. Transcreva a fala localmente, identifique silêncios mortos, gaguejos e trechos repetidos, e me mostre o resumo de quanto o vídeo enxugou antes de montar a prévia.
+2. [Se for aula com screen.mp4 + cam.mp4]: abre e fecha comigo em tela cheia, usa bolha circular aberta durante a demonstração e aplica zooms reais nos cliques/códigos importantes.
+3. Adicione capítulos curtos limpos (2.1s) e motion graphics apenas onde a imagem sozinha não explica.
+4. [Legendas]: [escolha: "gere apenas o arquivo .srt para o YouTube" OU "coloque legendas dinâmicas na tela dentro da área segura"].
+5. [Áudio]: nivele a voz em -14 LUFS, [se houver música em assets/: aplique ducking automático na trilha] e adicione SFX sutis nos capítulos.
+6. Abra a prévia no HyperFrames para eu assistir e pedir ajustes antes do render final.
+```
+
+---
+
+## (e) Copiar ritmo e estilo de um vídeo de referência em `references/`
+
+```text
+Coloquei um vídeo de referência em projects/[nome-do-projeto]/references/[nome-do-arquivo.mp4].
+
+Quero criar um vídeo novo sobre [seu tema/assunto] na pasta projects/[nome-do-projeto]/ usando o mesmo estilo visual, ritmo de cortes, dinâmica de tipografia e sensação de áudio dessa referência — mas adaptado à identidade da LADES em brand/channel-style.md (e respeitando brand/piso.md).
+
+Passo a passo:
+1. Primeiro analise o vídeo de referência (usando watch / rea-video) e me devolva um resumo curto do ritmo, paleta, transições, tipo de tipografia e design de som dele.
+2. Com base nessa análise, proponha o roteiro e o storyboard do nosso vídeo usando os materiais em projects/[nome-do-projeto]/assets/ (ou raw/).
+3. Só avance para a narração, animação 60fps no HyperFrames e mixagem com real-sfx + Earshot MCP depois que eu aprovar o plano.
+```
