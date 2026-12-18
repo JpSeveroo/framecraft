@@ -52,7 +52,7 @@
 - **Estilo da narração e roteiros:** `[EX.: jovem, didático, direto ao ponto, sem formalidade excessiva]`
 - **Público-alvo:** `[EX.: estudantes de graduação, calouros, comunidade tech/acadêmica]`
 - **Voz padrão sugerida (TTS):**
-  - Gemini 3.1 Flash TTS: voz `[EX.: Kore / Puck / Aoede]` com estilo `"[EX.: tom entusiasmado, claro e acolhedor em português brasileiro]"`
+  - Gemini Flash TTS (`gemini-3.8-flash-tts`): voz `[EX.: Kore / Puck / Aoede]` com estilo `"[EX.: tom entusiasmado, claro e acolhedor em português brasileiro]"`
   - Fallback `edge-tts`: `[EX.: pt-BR-AntonioNeural ou pt-BR-FranciscaNeural]`
 - **Palavras / expressões a evitar:** `[EX.: jargões sem explicação, clichês genéricos de IA]`
 

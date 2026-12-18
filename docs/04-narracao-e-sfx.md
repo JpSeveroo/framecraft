@@ -6,7 +6,7 @@ Este estúdio combina **3 caminhos de narração** (todos gratuitos) e **3 camad
 
 ## Parte 1 — Narração (Voz)
 
-### Opção 1 (Padrão): Gemini 3.1 Flash TTS (via `.env` gratuito)
+### Opção 1 (Padrão): Gemini Flash TTS (`gemini-3.8-flash-tts`, via `.env` gratuito)
 Oferece a narração mais natural e expressiva, aceitando instruções de tom, emoção e ritmo (`--style`).
 
 1. Gere uma chave gratuita em **https://aistudio.google.com/** (*Get API key* → *Create API key*).
@@ -45,7 +45,7 @@ Funciona imediatamente sem criar conta nem chave, com vozes neurais em PT-BR e g
 - `pt-BR-FranciscaNeural` (feminina, natural)
 - `pt-BR-ThalitaMultilingualNeural` (feminina, moderna)
 
-> **Modo automático (`--engine auto`):** tenta **Gemini 3.1 Flash TTS** primeiro; se a chave estiver vazia ou ocorrer limite de cota/API, faz **fallback automático para `edge-tts`** e informa no log qual engine foi usada.
+> **Modo automático (`--engine auto`):** tenta **Gemini Flash TTS (`gemini-3.8-flash-tts`)** primeiro; se a chave estiver vazia ou ocorrer limite de cota/API, faz **fallback automático para `edge-tts`** e informa no log qual engine foi usada.
 
 ---
 

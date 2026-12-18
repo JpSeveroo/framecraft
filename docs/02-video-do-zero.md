@@ -36,7 +36,15 @@ projects/divulgacao-semana-tech/
 
 - **Briefing / roteiro:** você pode digitar direto no chat do Antigravity **ou** salvar um arquivo `projects/<nome>/work/briefing.md` com tema, datas, local, público e objetivo.
 - **Imagens, prints, slides ou fotos do evento:** salve em `projects/<nome>/assets/`.
-- **Referência de estilo ou ritmo (opcional):** salve um vídeo curto ou print em `projects/<nome>/references/` (se quiser replicar o ritmo/visual dele, o Antigravity usa as skills `watch` e `rea-video` para estudar a referência).
+- **Referência de estilo ou ritmo (opcional):** salve um vídeo curto ou print em `projects/<nome>/references/` (ou na pasta global `references/`). Você pode baixar um vídeo de referência do YouTube diretamente com o `yt-dlp` da `.venv`:
+  ```powershell
+  # Vídeo completo como referência de estilo/ritmo (para análise com watch / rea-video):
+  .\.venv\Scripts\yt-dlp.exe -f "bv*[ext=mp4]+ba[ext=m4a]/b[ext=mp4]" --merge-output-format mp4 -o "projects/<nome>/references/%(title)s.%(ext)s" "<URL_DO_YOUTUBE>"
+
+  # Trecho específico em raw/ quando precisar de um clipe com licença/autorização:
+  .\.venv\Scripts\yt-dlp.exe --download-sections "*00:15-00:45" -f "bv*[ext=mp4]+ba[ext=m4a]/b[ext=mp4]" --merge-output-format mp4 -o "projects/<nome>/raw/trecho_%(section_start)s.%(ext)s" "<URL_DO_YOUTUBE>"
+  ```
+  > **Direitos autorais:** vídeos baixados em `references/` servem apenas para análise de estilo e ritmo pelas skills `watch` e `rea-video`. Qualquer trecho reutilizado em vídeos públicos da LADES deve ter licença compatível (ex.: Creative Commons) ou autorização.
 - **Logos oficiais da LADES:** já ficam centralizados em `brand/logos/` e são reutilizados em todos os projetos.
 
 ---
@@ -54,7 +62,7 @@ Exemplo rápido:
 ## Passo 4 — Escolha da narração
 
 Quando o vídeo tiver narração falada, o Antigravity verifica o `.env`:
-1. **Gemini 3.1 Flash TTS (padrão):** se `GEMINI_API_KEY` estiver preenchida no `.env`, gera voz expressiva em PT-BR com controle de tom/ritmo (`--style`).
+1. **Gemini Flash TTS (`gemini-3.8-flash-tts`, padrão):** se `GEMINI_API_KEY` estiver preenchida no `.env`, gera voz expressiva em PT-BR com controle de tom/ritmo (`--style`).
 2. **Se o `.env` estiver sem chave:** o Antigravity vai te avisar claramente e oferecer duas opções imediatas:
    - Colar sua chave gratuita do Google AI Studio no `.env`, **ou**
    - Usar o fallback gratuito sem chave **`edge-tts`** (`--engine edge`, vozes neurais PT-BR + `.srt` automático).

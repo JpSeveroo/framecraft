@@ -25,6 +25,13 @@ Copy-Item -Recurse projects\_template projects\aula-git-calouros
 | **`projects/<nome>/renders/`** | *(Gerado pelo Antigravity)* | Vídeo final pronto (`.mp4`) e arquivo de legendas (`.srt`) |
 
 > **Dica para aulas/tutoriais:** se você gravar a tela e a webcam em arquivos separados (`raw/screen.mp4` e `raw/cam.mp4` no OBS ou OpenScreen), o Antigravity consegue abrir e fechar com você em **tela cheia** e alternar automaticamente para a **bolha circular aberta** durante as demonstrações.
+>
+> **Baixando referências ou trechos licenciados com `yt-dlp`:** para estudar o estilo/ritmo de um vídeo do YouTube, baixe para `projects/<nome>/references/` (ou `references/`):
+> ```powershell
+> .\.venv\Scripts\yt-dlp.exe -f "bv*[ext=mp4]+ba[ext=m4a]/b[ext=mp4]" --merge-output-format mp4 -o "projects/<nome>/references/%(title)s.%(ext)s" "<URL_DO_YOUTUBE>"
+> ```
+> Se precisar baixar apenas um trecho específico para `projects/<nome>/raw/`, use `--download-sections "*MM:SS-MM:SS"` (ex.: `.\.venv\Scripts\yt-dlp.exe --download-sections "*01:10-01:40" -f "bv*[ext=mp4]+ba[ext=m4a]/b[ext=mp4]" --merge-output-format mp4 -o "projects/<nome>/raw/clipe.%(ext)s" "<URL>"`).
+> **Direitos autorais:** vídeos em `references/` servem apenas para análise pelas skills `watch`/`rea-video`; qualquer trecho reutilizado em vídeos públicos da LADES precisa ter licença compatível (ex.: Creative Commons) ou autorização.
 
 ---
 

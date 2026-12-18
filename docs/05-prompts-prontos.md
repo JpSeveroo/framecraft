@@ -15,7 +15,7 @@ Materiais de apoio: use a identidade em brand/channel-style.md, o logo em brand/
 
 Regras:
 1. Primeiro me apresente o roteiro (com gancho forte nos primeiros 2 segundos) e o storyboard cena a cena para eu aprovar.
-2. Depois de aprovado, gere a narração em português brasileiro (tente Gemini 3.1 Flash TTS pelo .env; se estiver sem chave, me avise ou use edge-tts com voz pt-BR-AntonioNeural) e crie legendas dinâmicas dentro da área segura de Reels/Shorts.
+2. Depois de aprovado, gere a narração em português brasileiro (tente Gemini Flash TTS `gemini-3.8-flash-tts` pelo .env; se estiver sem chave, me avise ou use edge-tts com voz pt-BR-AntonioNeural) e crie legendas dinâmicas dentro da área segura de Reels/Shorts.
 3. Anime no HyperFrames aplicando física de molas (PromptMotion), sem deixar a tela parada por mais de 2 segundos, e sincronize efeitos sonoros reais (sfx/ + real-sfx + Earshot MCP) nas transições principais.
 4. Abra a prévia no HyperFrames para eu revisar antes de renderizar o MP4 final em renders/.
 ```
@@ -89,15 +89,17 @@ O que preciso:
 
 ---
 
-## (e) Copiar ritmo e estilo de um vídeo de referência em `references/`
+## (e) Copiar ritmo e estilo de um vídeo de referência (arquivo local ou link do YouTube com `yt-dlp`)
 
 ```text
-Coloquei um vídeo de referência em projects/[nome-do-projeto]/references/[nome-do-arquivo.mp4].
+Quero usar como referência de estilo e ritmo [escolha: "o arquivo em projects/[nome-do-projeto]/references/[nome-do-arquivo.mp4]" OU "este vídeo do YouTube: [URL_DO_YOUTUBE] — baixe primeiro com .\.venv\Scripts\yt-dlp.exe para projects/[nome-do-projeto]/references/"].
 
 Quero criar um vídeo novo sobre [seu tema/assunto] na pasta projects/[nome-do-projeto]/ usando o mesmo estilo visual, ritmo de cortes, dinâmica de tipografia e sensação de áudio dessa referência — mas adaptado à identidade da LADES em brand/channel-style.md (e respeitando brand/piso.md).
 
 Passo a passo:
-1. Primeiro analise o vídeo de referência (usando watch / rea-video) e me devolva um resumo curto do ritmo, paleta, transições, tipo de tipografia e design de som dele.
-2. Com base nessa análise, proponha o roteiro e o storyboard do nosso vídeo usando os materiais em projects/[nome-do-projeto]/assets/ (ou raw/).
+1. Primeiro baixe a referência (se for URL, via yt-dlp em references/) e analise o vídeo (usando watch / rea-video), me devolvendo um resumo curto do ritmo, paleta, transições, tipo de tipografia e design de som dele.
+2. Com base nessa análise, proponha o roteiro e o storyboard do nosso vídeo usando os materiais em projects/[nome-do-projeto]/assets/ (ou raw/). Se precisar baixar algum trecho específico licenciado/autorizado para raw/, use yt-dlp com --download-sections.
 3. Só avance para a narração, animação 60fps no HyperFrames e mixagem com real-sfx + Earshot MCP depois que eu aprovar o plano.
 ```
+
+> **Direitos autorais:** vídeos baixados em `references/` servem apenas para análise de estilo/ritmo pelas skills `watch` e `rea-video`. Qualquer trecho reutilizado em vídeos públicos da LADES deve ter licença compatível (ex.: Creative Commons) ou autorização.

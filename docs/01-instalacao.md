@@ -44,7 +44,7 @@ Dentro da pasta do repositório, rode:
 
 O script faz tudo automaticamente em 6 etapas:
 1. Verifica se `git`, `node`, `npx`, `ffmpeg`, `ffprobe` e `uv` estão funcionando.
-2. Cria o ambiente virtual `.venv` (Python 3.12 via `uv`) e instala `faster-whisper`, `numpy`, `onnxruntime`, `google-genai`, `edge-tts` e o **Earshot MCP** direto do GitHub (`Leonxlnx/earshot` — nunca do PyPI).
+2. Cria o ambiente virtual `.venv` (Python 3.12 via `uv`) e instala `faster-whisper`, `numpy`, `onnxruntime`, `google-genai`, `edge-tts`, `yt-dlp` e o **Earshot MCP** direto do GitHub (`Leonxlnx/earshot` — nunca do PyPI).
 3. Cria o arquivo `.env` local a partir do `.env.example` (se ainda não existir).
 4. Instala todas as **Agent Skills** externas em `.agents/skills/`:
    - Skills base do `skills-lock.json` (`watch`, `rea-video`, `rough-cut`, `storyboard`, `shot-director`, `still-to-film`, `threejs-*`);
@@ -75,7 +75,7 @@ O script faz tudo automaticamente em 6 etapas:
 
 ## 5. Configure o `.env` (opcional, recomendado para narração)
 
-Para usar o **Gemini 3.1 Flash TTS** (voz expressiva com controle de tom e emoção):
+Para usar o **Gemini Flash TTS (`gemini-3.8-flash-tts`)** (voz expressiva com controle de tom e emoção):
 
 1. Acesse **https://aistudio.google.com/** com sua conta Google.
 2. Clique em **Get API key** → **Create API key** (chave gratuita).

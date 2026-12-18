@@ -80,6 +80,7 @@ uv pip install --python $VenvPython `
     onnxruntime `
     google-genai `
     edge-tts `
+    yt-dlp `
     "earshot[mcp] @ git+https://github.com/Leonxlnx/earshot"
 if ($LASTEXITCODE -ne 0) { throw "Falha ao instalar pacotes Python na .venv via uv pip." }
 
@@ -315,7 +316,7 @@ Write-Host ""
 Write-Host "=================================================================" -ForegroundColor Green
 Write-Host "  Setup concluído! Próximos passos:" -ForegroundColor Green
 Write-Host "  1. REINICIE o Google Antigravity para ativar o servidor MCP 'earshot'." -ForegroundColor White
-Write-Host "  2. (Opcional) Cole sua chave gratuita do Google AI Studio em .env para usar Gemini 3.1 Flash TTS." -ForegroundColor White
+Write-Host "  2. (Opcional) Cole sua chave gratuita do Google AI Studio em .env para usar Gemini Flash TTS (gemini-3.8-flash-tts)." -ForegroundColor White
 Write-Host "  3. Complete brand/channel-style.md com cores, fontes e logos da LADES." -ForegroundColor White
 Write-Host "  4. Leia docs/01-instalacao.md e docs/02-video-do-zero.md para começar!" -ForegroundColor White
 Write-Host "=================================================================" -ForegroundColor Green

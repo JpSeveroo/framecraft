@@ -14,11 +14,13 @@ node_modules/
 # Biblioteca local de efeitos sonoros CC0 (baixada por scripts/fetch_sfx.py)
 sfx/
 
-# Projetos locais e arquivos pesados de mídia (preserva apenas projects/_template/)
+# Projetos locais, referências baixadas e arquivos pesados de mídia (preserva apenas projects/_template/ e .gitkeep)
 projects/*
 !projects/.gitkeep
 !projects/_template/
 !projects/_template/**
+references/*
+!references/.gitkeep
 *.mp4
 *.mov
 *.mkv

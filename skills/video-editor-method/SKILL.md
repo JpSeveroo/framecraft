@@ -133,7 +133,7 @@ Entregue o link clicável do vídeo pronto (e do arquivo de legenda pro YouTube,
 Use estas integrações nos bastidores sempre que o projeto envolver criação do zero, narração por IA ou camada de efeitos sonoros:
 
 1. **Narração por IA (`scripts/narrate.py`):**
-   - Antes de gerar narração com Gemini 3.1 Flash TTS (`--engine gemini`, padrão), verifique se `GEMINI_API_KEY` está preenchida no `.env` na raiz.
+   - Antes de gerar narração com Gemini Flash TTS (`gemini-3.8-flash-tts`, `--engine gemini`, padrão), verifique se `GEMINI_API_KEY` está preenchida no `.env` na raiz.
    - Se o script retornar `[ACTION_REQUIRED]` (chave vazia/ausente), **peça ao usuário em português simples** para colar sua chave gratuita do Google AI Studio (`https://aistudio.google.com/`) no arquivo `.env` — ou ofereça gerar imediatamente com o fallback gratuito sem chave (`--engine edge`, vozes neurais PT-BR como `pt-BR-AntonioNeural` / `pt-BR-FranciscaNeural`, com `--srt` opcional) ou usar gravação humana em `projects/<nome>/raw/`.
 2. **Motion Graphics 60fps (PromptMotion + HyperFrames):**
    - Combine as regras das skills `motion-designer`, `kinetic-typography`, `launch-film`, `session-story` e `interactive-explainer` em `.agents/skills/`: animações puras `f(t)` a 60fps com física de mola analítica (*springs*), sem *frame-delta*, fontes com `@font-face` ou `system-ui`/`ui-monospace, monospace` e `data-layout-allow-overflow` em fundos decorativos.
@@ -141,3 +141,8 @@ Use estas integrações nos bastidores sempre que o projeto envolver criação d
    - Use a biblioteca CC0 local em `sfx/` (expanda sob demanda com `.\.venv\Scripts\python.exe scripts/fetch_sfx.py --query "<termo>" --limit 3` e reindexe com `build_index.py`).
    - Extraia os tempos exatos da composição com `.agents/skills/real-sfx/scripts/from_hyperframes.py` e mixe no vídeo final em `-14 LUFS` com `mix.py`.
    - Para efeitos sob medida (cliques, impactos leves, foley), use o servidor MCP **`earshot`** (`make`), respeitando estritamente os temas válidos (`soft`, `glass`, `wood`, `felt`, `tine`, `metal`, `electric`, `digital`, `retro`).
+4. **Download de Referências e Trechos (`yt-dlp` local na `.venv`):**
+   - Para baixar um vídeo do YouTube como referência de estilo/ritmo em `references/` ou `projects/<nome>/references/`, use:
+     `.\.venv\Scripts\yt-dlp.exe -f "bv*[ext=mp4]+ba[ext=m4a]/b[ext=mp4]" --merge-output-format mp4 -o "projects/<nome>/references/%(title)s.%(ext)s" "<URL>"`
+   - Para baixar apenas um trecho específico para `projects/<nome>/raw/` quando necessário, use `--download-sections "*MM:SS-MM:SS"`.
+   - **Direitos autorais (regra obrigatória):** vídeos baixados em `references/` servem apenas para análise de estilo/ritmo pelas skills `watch` e `rea-video`. Qualquer trecho reutilizado em vídeos públicos da LADES deve possuir licença compatível (ex.: Creative Commons) ou autorização do autor.
