@@ -44,8 +44,8 @@ projects/divulgacao-semana-tech/
   # Trecho específico em raw/ quando precisar de um clipe com licença/autorização:
   .\.venv\Scripts\yt-dlp.exe --download-sections "*00:15-00:45" -f "bv*[ext=mp4]+ba[ext=m4a]/b[ext=mp4]" --merge-output-format mp4 -o "projects/<nome>/raw/trecho_%(section_start)s.%(ext)s" "<URL_DO_YOUTUBE>"
   ```
-  > **Direitos autorais:** vídeos baixados em `references/` servem apenas para análise de estilo e ritmo pelas skills `watch` e `rea-video`. Qualquer trecho reutilizado em vídeos públicos da LADES deve ter licença compatível (ex.: Creative Commons) ou autorização.
-- **Logos oficiais da LADES:** já ficam centralizados em `brand/logos/` e são reutilizados em todos os projetos.
+  > **Direitos autorais:** vídeos baixados em `references/` servem apenas para análise de estilo e ritmo pelas skills `watch` e `rea-video`. Qualquer trecho reutilizado em vídeos públicos deve ter licença compatível (ex.: Creative Commons) ou autorização.
+- **Logos da sua marca/canal:** ficam centralizados em `brand/logos/` e são reutilizados em todos os projetos.
 
 ---
 

@@ -1,6 +1,6 @@
 # Piso de Qualidade (Anti-AI-Slop)
 
-Regras técnicas e editoriais fixas que todo vídeo da **LADES** (Liga Acadêmica de Desenvolvimento e Engenharia de Software) deve respeitar — independente da identidade visual preenchida em `brand/channel-style.md`.
+Regras técnicas e editoriais fixas que todo vídeo produzido no **FrameCraft** deve respeitar — independente da identidade visual preenchida em `brand/channel-style.md`.
 
 1. **Zero erro no HyperFrames:** `npx hyperframes check --json` deve passar com **0 erros** antes do render final. Use apenas fontes com `@font-face` declarado ou pilhas seguras (`system-ui` e `ui-monospace, monospace`) e marque elementos decorativos de fundo com `data-layout-allow-overflow`.
 2. **Legibilidade e contraste WCAG AA:** texto mínimo de `26px` em 1080p; contraste validado pelo pass do HyperFrames; conteúdo principal dentro de `90%` (*action-safe*) e textos/legendas dentro de `80%` (*title-safe*) — nunca colidir com botões/barras do player (YouTube, Reels, Shorts, TikTok).
@@ -10,7 +10,7 @@ Regras técnicas e editoriais fixas que todo vídeo da **LADES** (Liga Acadêmic
    - Ação que uma gravação de tela já mostra (clicar, abrir menu, digitar) vira **zoom real na tela**, nunca texto por cima.
    - Texto na tela só existe para reforçar o que a imagem **não** diz sozinha (frase-chave, dado/data/local, cartão de capítulo curto de `2.0–2.5s`).
 5. **Enquadramento real de zoom e câmera:** zooms mostram gatilho + resultado sem borda vazia fora do 16:9/9:16; câmera separada em bolha circular usa recorte aberto (`circle(520px at 50% 50%)` em 1080p) mostrando cabeça + ombros com respiro natural.
-6. **Produto/interface real intacta:** quando o vídeo mostrar um software, site ou material real da LADES, exibir o material real em `assets/` (sem redesenhar em card fictício).
+6. **Produto/interface real intacta:** quando o vídeo mostrar um software, site ou material real do projeto, exibir o material real em `assets/` (sem redesenhar em card fictício).
 7. **Ritmo vivo (Regra dos 2 segundos em motions):** nenhuma cena/motion fica congelada por mais de `2.0s` — validar com `.\.venv\Scripts\python.exe scripts/check_parado.py <video.mp4>`.
 8. **Conferência visual obrigatória:** gerar snapshots / contact sheet dos momentos-chave e inspecionar visualmente antes do render/entrega final.
 9. **Decupagem auditada (para gravações próprias):** passar `cuts.json` por `scripts/audit_cuts.py` para remover gaguejos, regravações e silêncios residuais ≥ `0.38s` (`--auto-trim-silences --max-silence 0.38 --pad 0.09`).

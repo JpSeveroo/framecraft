@@ -1,15 +1,15 @@
 # 03 — Cenário B: Editar um Vídeo a partir de Gravação Própria
 
-Use este fluxo quando você **já gravou um vídeo** — aula/tutorial de tela, talking head, entrevista, palestra, cobertura de evento da LADES ou vlog — e quer limpar erros de fala, adicionar legendas, zooms reais, motion graphics e mixagem profissional no **Google Antigravity**.
+Use este fluxo quando você **já gravou um vídeo** — aula/tutorial de tela, talking head, entrevista, palestra, cobertura de evento ou vlog — e quer limpar erros de fala, adicionar legendas, zooms reais, motion graphics e mixagem profissional no **Google Antigravity**.
 
 ---
 
 ## Passo 1 — Duplique o template do projeto
 
-Crie uma pasta nova a partir de `projects/_template/` (ex.: `projects/aula-git-calouros/`):
+Crie uma pasta nova a partir de `projects/_template/` (ex.: `projects/aula-git/`):
 
 ```powershell
-Copy-Item -Recurse projects\_template projects\aula-git-calouros
+Copy-Item -Recurse projects\_template projects\aula-git
 ```
 
 ---
@@ -31,7 +31,7 @@ Copy-Item -Recurse projects\_template projects\aula-git-calouros
 > .\.venv\Scripts\yt-dlp.exe -f "bv*[ext=mp4]+ba[ext=m4a]/b[ext=mp4]" --merge-output-format mp4 -o "projects/<nome>/references/%(title)s.%(ext)s" "<URL_DO_YOUTUBE>"
 > ```
 > Se precisar baixar apenas um trecho específico para `projects/<nome>/raw/`, use `--download-sections "*MM:SS-MM:SS"` (ex.: `.\.venv\Scripts\yt-dlp.exe --download-sections "*01:10-01:40" -f "bv*[ext=mp4]+ba[ext=m4a]/b[ext=mp4]" --merge-output-format mp4 -o "projects/<nome>/raw/clipe.%(ext)s" "<URL>"`).
-> **Direitos autorais:** vídeos em `references/` servem apenas para análise pelas skills `watch`/`rea-video`; qualquer trecho reutilizado em vídeos públicos da LADES precisa ter licença compatível (ex.: Creative Commons) ou autorização.
+> **Direitos autorais:** vídeos em `references/` servem apenas para análise pelas skills `watch`/`rea-video`; qualquer trecho reutilizado em vídeos públicos precisa ter licença compatível (ex.: Creative Commons) ou autorização.
 
 ---
 
@@ -41,7 +41,7 @@ Com este workspace aberto no **Google Antigravity**, descreva no chat o que est�
 
 Exemplo:
 
-> *"Vamos editar a gravação em `projects/aula-git-calouros/raw/screen.mp4` e `cam.mp4`. É uma aula 16:9 para o YouTube da LADES usando `brand/channel-style.md`. Tira pausas mortas, erros de fala e regravações, cria capítulos curtos, aplica zooms reais nos momentos de terminal, coloca B-rolls de `assets/` onde fizer sentido e gera o arquivo de legenda `.srt`. Me mostra o plano de cortes antes de montar a prévia."*
+> *"Vamos editar a gravação em `projects/aula-git/raw/screen.mp4` e `cam.mp4`. É uma aula 16:9 para o YouTube usando `brand/channel-style.md`. Tira pausas mortas, erros de fala e regravações, cria capítulos curtos, aplica zooms reais nos momentos de terminal, coloca B-rolls de `assets/` onde fizer sentido e gera o arquivo de legenda `.srt`. Me mostra o plano de cortes antes de montar a prévia."*
 
 ---
 

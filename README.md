@@ -2,9 +2,9 @@
 
 # 🎬 FrameCraft
 
-### Estúdio de Produção, Motion 60fps, Narração e Edição de Vídeos
+### Estúdio Local de Produção, Motion 60fps, Narração e Edição de Vídeos
 
-Construído para a **LADES — Liga Acadêmica de Desenvolvimento e Engenharia de Software** e integrado nativamente ao **Google Antigravity** — **100% local, open-source e sem APIs pagas**.
+Produza, anime e edite vídeos profissionais diretamente pelo chat do **Google Antigravity** — **100% local, open-source, adaptável a qualquer marca e sem APIs pagas**.
 
 <p>
   <img src="https://img.shields.io/badge/Google_Antigravity-Native_Studio-4285F4?style=for-the-badge&logo=google&logoColor=white" alt="Google Antigravity" />
@@ -16,10 +16,11 @@ Construído para a **LADES — Liga Acadêmica de Desenvolvimento e Engenharia d
 </p>
 
 <p>
-  <a href="#-início-rápido-windows">Início Rápido</a> •
+  <a href="#-o-que-você-pode-criar">O que criar</a> •
+  <a href="#-fluxo-de-produção">Fluxo</a> •
   <a href="#-arquitetura-da-stack">Arquitetura</a> •
+  <a href="#-início-rápido-windows">Início Rápido</a> •
   <a href="#-mapa-de-pastas">Estrutura</a> •
-  <a href="#-baixando-referências-com-yt-dlp">yt-dlp</a> •
   <a href="#-guias-completos">Guias</a> •
   <a href="#-roadmap">Roadmap</a> •
   <a href="#-créditos-e-licenças">Créditos</a>
@@ -30,13 +31,20 @@ Construído para a **LADES — Liga Acadêmica de Desenvolvimento e Engenharia d
 ---
 
 > [!TIP]
-> **Como funciona o custo zero:** toda a orquestração e edição acontece dentro do próprio **Google Antigravity** (usando a disponibilidade da sua conta), combinada com ferramentas locais gratuitas (`FFmpeg`, `HyperFrames`, `faster-whisper`, `yt-dlp`, `Earshot MCP`, `real-sfx`, Openverse/Kenney CC0 e `edge-tts`). Para narração mais expressiva com **Gemini Flash TTS (`gemini-3.8-flash-tts`)**, basta colar uma **chave gratuita opcional** do Google AI Studio no `.env`.
+> **Por que custo zero?** Toda a orquestração e edição acontece dentro do próprio **Google Antigravity**, combinada com ferramentas locais gratuitas (`FFmpeg`, `HyperFrames`, `faster-whisper`, `yt-dlp`, `Earshot MCP`, `real-sfx`, bibliotecas CC0 da Openverse/Kenney e `edge-tts`). Para narrações mais expressivas com **Gemini Flash TTS (`gemini-3.8-flash-tts`)**, basta adicionar uma **chave gratuita opcional** do Google AI Studio no `.env`.
 
-### ✨ O que o FrameCraft entrega
+## ✨ O que você pode criar
+
+O **FrameCraft** reúne em um único workspace tudo o que você precisa para sair de uma ideia bruta ou de uma gravação longa até um MP4 final pronto para publicação — seja para YouTube, Reels, Shorts, TikTok, aulas, tutoriais ou vídeos institucionais.
 
 | ⚡ Fluxo Guiado no Chat | 🎨 Motion 60fps Determinístico | 🔊 Áudio `-14 LUFS` Real | 🛡️ Piso Anti-AI-Slop |
 | :--- | :--- | :--- | :--- |
-| Peça em português no Antigravity — do roteiro ao MP4 final, sem precisar de Premiere ou After Effects. | Composições `16:9` e `9:16` em 1080p 60fps com física de molas analítica (*springs*) e prévia interativa. | Voz nivelada, *ducking* automático, biblioteca CC0 sincronizada por frame e foley sob medida via Earshot MCP. | Contraste WCAG AA, texto mínimo `26px`, máximo `2.0s` de tela parada e conferência visual antes do render. |
+| Descreva o vídeo em português no Antigravity — do roteiro ao MP4 final, sem precisar de Premiere ou After Effects. | Composições `16:9` e `9:16` em 1080p 60fps com física de molas analítica (*springs*) e prévia interativa. | Voz nivelada, *ducking* automático, biblioteca CC0 sincronizada por frame e foley sob medida via Earshot MCP. | Contraste WCAG AA, texto mínimo `26px`, máximo `2.0s` de tela parada e conferência visual antes do render. |
+
+### Dois fluxos principais
+
+- **Cenário A — Vídeo do zero:** a partir de um briefing ou roteiro, gere narração, cenas animadas em 60fps, trilha/SFX sincronizados e legendas prontas.
+- **Cenário B — Edição de gravação própria:** entregue gravações de câmera, tela ou microfone e deixe o fluxo fazer transcrição palavra por palavra, remoção de silêncios e erros de fala, reenquadramento vertical, zooms, motion graphics e mixagem final.
 
 ---
 
@@ -58,7 +66,7 @@ flowchart LR
 
 | Camada | Ferramentas & Skills | Papel no fluxo |
 | :--- | :--- | :--- |
-| **🧠 Orquestração & Edição** | **Google Antigravity** · `.agent/skills/video-editor-method` · `rough-cut` · `storyboard` · `rea-video` · `watch` · **`yt-dlp`** | Conduz o vídeo em português no chat, baixa vídeos de referência (`.venv\Scripts\yt-dlp.exe`), decupa gravações, analisa estilo/ritmo e coordena todas as etapas. |
+| **🧠 Orquestração & Edição** | **Google Antigravity** · `.agent/skills/video-editor-method` · `rough-cut` · `storyboard` · `rea-video` · `watch` · **`yt-dlp`** | Conduz o vídeo em português no chat, baixa referências (`.venv\Scripts\yt-dlp.exe`), decupa gravações, analisa estilo/ritmo e coordena todas as etapas. |
 | **🎞️ Motion Graphics 60fps** | **HyperFrames** (`npx hyperframes`) · **PromptMotion** (`motion-designer`, `kinetic-typography`, `launch-film`, `session-story`, `interactive-explainer`) · `threejs-*` · `shot-director` / `still-to-film` | Renderiza composições 1080p (`16:9` ou `9:16`) a 60fps determinísticos com física de mola analítica (*springs*), contraste WCAG AA e prévia interativa. |
 | **✂️ Transcrição & Cortes** | **FFmpeg / FFprobe** · **`faster-whisper`** (local na `.venv`) · `scripts/transcribe.py`, `audit_cuts.py`, `apply_cuts.py`, `reframe.py`, `check_parado.py` | Transcreve fala em PT-BR palavra por palavra, remove silêncios/gaguejos e aplica cortes exatos sincronizados. |
 | **🎙️ Narração por IA** | **`scripts/narrate.py`** — **Gemini Flash TTS (`gemini-3.8-flash-tts`)** (padrão via chave gratuita `.env`) + **fallback `edge-tts`** (sem API key, PT-BR + `.srt`) | Gera narrações expressivas em português brasileiro ou trabalha diretamente com voz humana real em `raw/`. |
@@ -72,7 +80,7 @@ flowchart LR
 # 1. Instale os pré-requisitos (se ainda não tiver) e reabra o terminal:
 winget install -e --id Git.Git OpenJS.NodeJS.LTS Gyan.FFmpeg astral-sh.uv
 
-# 2. Clone o repositório da LADES e entre na pasta:
+# 2. Clone o repositório e entre na pasta:
 git clone https://github.com/JpSeveroo/framecraft.git
 cd framecraft
 
@@ -83,7 +91,7 @@ cd framecraft
 ```
 
 > [!IMPORTANT]
-> **Antes do primeiro vídeo oficial:** preencha [`brand/channel-style.md`](brand/channel-style.md), coloque os logos oficiais da LADES em `brand/logos/` e (se quiser usar **Gemini Flash TTS — `gemini-3.8-flash-tts`**) cole sua chave gratuita do Google AI Studio no `.env`.
+> **Personalize para a sua marca antes do primeiro vídeo:** edite [`brand/channel-style.md`](brand/channel-style.md) com suas cores, fontes e tom de voz, adicione seus logos em `brand/logos/` e (se quiser usar **Gemini Flash TTS — `gemini-3.8-flash-tts`**) cole sua chave gratuita do Google AI Studio no `.env`.
 
 ---
 
@@ -100,7 +108,7 @@ O `yt-dlp` já vem instalado localmente na `.venv` via `setup.ps1`:
 ```
 
 > [!WARNING]
-> **Direitos autorais:** vídeos baixados em `references/` (ou `projects/<nome>/references/`) servem exclusivamente para **análise de estilo, ritmo e edição** pelas skills `watch` e `rea-video` (e ficam fora do Git via `.gitignore`). Qualquer trecho reutilizado em vídeos públicos da LADES deve possuir **licença compatível** (ex.: Creative Commons) ou **autorização expressa** do autor.
+> **Direitos autorais:** vídeos baixados em `references/` (ou `projects/<nome>/references/`) servem exclusivamente para **análise de estilo, ritmo e edição** pelas skills `watch` e `rea-video` (e ficam fora do Git via `.gitignore`). Qualquer trecho reutilizado em vídeos públicos deve possuir **licença compatível** (ex.: Creative Commons) ou **autorização expressa** do autor.
 
 ---
 
@@ -111,18 +119,18 @@ O `yt-dlp` já vem instalado localmente na `.venv` via `setup.ps1`:
 
 ```text
 framecraft/
-├── README.md                              # Este guia geral
+├── README.md                              # Visão geral e início rápido
 ├── .env.example                           # Modelo de configuração da GEMINI_API_KEY gratuita (versionado)
 ├── .env                                   # Sua chave local (ignorado no Git)
 ├── .gitignore                             # Mantém mídia pesada, .env, .venv, sfx, references e skills externas fora do Git
 ├── skills-lock.json                       # Lockfile de skills base restauradas via npx skills
 │
-├── brand/                                 # Identidade visual e regras editoriais da LADES (preencher cores/logos)
+├── brand/                                 # Identidade visual e regras editoriais do seu canal/marca
 │   ├── channel-style.md                   # Template de cores, tipografia, tom de voz e formatos
 │   ├── piso.md                            # Piso fixo de qualidade anti-AI-slop (60fps, -14 LUFS, WCAG AA)
-│   └── logos/                             # Logos oficiais da LADES (.svg / .png)
+│   └── logos/                             # Logos do projeto ou canal (.svg / .png)
 │
-├── docs/                                  # Manuais passo a passo para qualquer membro da LADES
+├── docs/                                  # Manuais passo a passo de instalação e produção
 │   ├── 01-instalacao.md                   # Instalação do zero no Windows
 │   ├── 02-video-do-zero.md                # Cenário A: criar vídeo 100% do zero
 │   ├── 03-editar-gravacao.md              # Cenário B: editar gravação própria (câmera/tela)
@@ -143,7 +151,7 @@ framecraft/
 ├── .venv/                                 # Ambiente Python gerenciado via uv (ignorado no Git)
 │
 └── projects/                              # Um diretório por vídeo produzido (ignorado no Git, exceto _template/)
-    └── _template/                         # Modelo oficial para duplicar a cada novo vídeo
+    └── _template/                         # Modelo padrão para duplicar a cada novo vídeo
         ├── raw/                           # Vídeos brutos e áudios gravados (câmera, tela, microfone)
         ├── assets/                        # Imagens, prints, slides, gráficos, músicas e narrações
         ├── references/                    # Vídeos ou prints de estilo/ritmo para o projeto
@@ -160,7 +168,7 @@ framecraft/
 | # | Guia | Quando ler |
 | :---: | :--- | :--- |
 | 🛠️ | **[01 — Instalação do Zero](docs/01-instalacao.md)** | Primeira vez configurando o PC (Antigravity, `setup.ps1`, MCP `earshot`, `.env` e `brand/`). |
-| ✨ | **[02 — Vídeo 100% do Zero (Cenário A)](docs/02-video-do-zero.md)** | Quando você **não tem gravação** e quer criar Reels, divulgação de evento ou explicativo animado a partir de um briefing/roteiro. |
+| ✨ | **[02 — Vídeo 100% do Zero (Cenário A)](docs/02-video-do-zero.md)** | Quando você **não tem gravação** e quer criar Reels, anúncios, divulgações ou explicativos animados a partir de um briefing/roteiro. |
 | 🎥 | **[03 — Editar Gravação Própria (Cenário B)](docs/03-editar-gravacao.md)** | Quando você **já gravou câmera, tela ou cobertura** e quer decupagem automática, legendas, zooms, motions e áudio mixado. |
 | 🎙️ | **[04 — Narração e Efeitos Sonoros](docs/04-narracao-e-sfx.md)** | Como configurar Gemini Flash TTS (`gemini-3.8-flash-tts`), usar `edge-tts`, voz humana real, expandir `sfx/`, usar Earshot MCP e `real-sfx`. |
 | 💬 | **[05 — Biblioteca de Prompts Prontos](docs/05-prompts-prontos.md)** | Prompts prontos copiar-e-colar para mandar direto no chat do Google Antigravity. |
@@ -175,13 +183,13 @@ Itens mapeados para evolução futura *(mantidos fora da instalação padrão pa
 - [ ] **Geração de B-rolls e cenas por IA (Fase 3 em nuvem / BYOK):**
   - `wide-trace/open-higgsfield` (BYOK via API) para geração sob demanda sem exigir GPU local de 24 GB+ VRAM.
   - ComfyUI em nuvem (ex.: RunPod) conectado por MCP para máquinas com GPU dedicada ≤ 8 GB VRAM (como notebooks RTX 3050 de 4 GB).
-- [ ] **Automação de publicação:** templates de thumbnail em alta resolução (`1280×720`) e extração em lote de múltiplos cortes verticais a partir de palestras completas da LADES.
+- [ ] **Automação de publicação:** templates de thumbnail em alta resolução (`1280×720`) e extração em lote de múltiplos cortes verticais a partir de palestras, aulas ou vídeos longos.
 
 ---
 
 ## 🤝 Créditos e Licenças
 
-Este estúdio combina e adapta ferramentas abertas da comunidade — respeite a licença de cada projeto ao redistribuir:
+O FrameCraft combina e adapta ferramentas abertas da comunidade — respeite a licença de cada projeto ao redistribuir:
 
 | Projeto | Licença | Papel |
 | :--- | :---: | :--- |
@@ -190,11 +198,11 @@ Este estúdio combina e adapta ferramentas abertas da comunidade — respeite a 
 | **[PromptMotion](https://promptmotion.io/skills)** | CC0 / MIT / CC-BY | Skills de motion graphics 60fps (`motion-designer`, `kinetic-typography`, `launch-film`, `session-story`, `interactive-explainer`). |
 | **[Clipwing / real-sfx](https://github.com/Clipwing/skills)** | MIT / CC0 | Extração de momentos do HyperFrames e mixagem frame-exact em `-14 LUFS` (+ `uisfx` CC0). |
 | **[Leonxlnx / earshot](https://github.com/Leonxlnx/earshot)** | Open-Source | Geração e auditoria de efeitos sonoros sob medida via servidor MCP. |
-| **[Openverse](https://openverse.org/) & [Kenney.nl](https://kenney.nl/assets)** | CC0 1.0 | Efeitos sonoros reais livres para uso comercial e acadêmico sem atribuição obrigatória. |
+| **[Openverse](https://openverse.org/) & [Kenney.nl](https://kenney.nl/assets)** | CC0 1.0 | Efeitos sonoros reais livres para uso comercial e educacional sem atribuição obrigatória. |
 | **FFmpeg · `faster-whisper` · `yt-dlp` · `edge-tts` · `google-genai`** | Open-Source | Processamento de mídia, transcrição local, download de referências (`yt-dlp`, Unlicense) e síntese de voz. |
 
 ---
 
 <div align="center">
-  <sub>Feito com 💻 para a <strong>LADES — Liga Acadêmica de Desenvolvimento e Engenharia de Software</strong></sub>
+  <sub><strong>FrameCraft</strong> — Distribuído sob a licença <a href="LICENSE">MIT</a>.</sub>
 </div>

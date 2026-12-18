@@ -1,6 +1,6 @@
 # 01 — Instalação do Zero (Windows)
 
-Este guia prepara qualquer computador Windows de um membro da **LADES** (Liga Acadêmica de Desenvolvimento e Engenharia de Software) para produzir e editar vídeos com o **Google Antigravity** em menos de 10 minutos.
+Este guia prepara qualquer computador Windows para produzir e editar vídeos no **FrameCraft** com o **Google Antigravity** em menos de 10 minutos.
 
 ---
 
@@ -20,7 +20,7 @@ winget install -e --id astral-sh.uv
 
 ---
 
-## 2. Clone o repositório da LADES
+## 2. Clone o repositório
 
 Escolha uma pasta de projetos no seu PC (ex.: `Documents\Projetos`) e clone o repositório:
 
@@ -90,11 +90,11 @@ GEMINI_API_KEY=cole_sua_chave_aqui
 
 ---
 
-## 6. Preencha a identidade visual da LADES (`brand/`)
+## 6. Preencha a identidade visual da sua marca (`brand/`)
 
 Antes de produzir o primeiro vídeo oficial:
-1. Abra [brand/channel-style.md](../brand/channel-style.md) e preencha os placeholders restantes (`[@ARROBA_DA_LIGA]`, `[PALETA DE CORES]`, `[TIPOGRAFIA]`, `[TOM DE VOZ]`).
-2. Coloque os logos oficiais da LADES em `brand/logos/`.
+1. Abra [brand/channel-style.md](../brand/channel-style.md) e preencha os placeholders (`[@SEU_ARROBA]`, `[PALETA DE CORES]`, `[TIPOGRAFIA]`, `[TOM DE VOZ]`).
+2. Coloque os logos da sua marca/canal em `brand/logos/`.
 3. Confira [brand/piso.md](../brand/piso.md) para conhecer o padrão técnico mínimo (60fps, `-14 LUFS`, contraste WCAG AA, máximo `2s` parado).
 
 Tudo pronto! Agora escolha seu fluxo:

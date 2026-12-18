@@ -10,7 +10,7 @@ Copie um dos prompts abaixo, substitua o que estiver entre colchetes `[...]` e e
 Vamos criar um vídeo vertical 9:16 (1080x1920, 60fps, cerca de 35 segundos) do zero na pasta projects/[nome-do-projeto]/.
 
 Tema: [explique em 2 frases o assunto do Reels]
-Objetivo / CTA final: [ex.: "Siga a LADES e comente QUERO para receber o link"]
+Objetivo / CTA final: [ex.: "Siga o canal e comente QUERO para receber o link"]
 Materiais de apoio: use a identidade em brand/channel-style.md, o logo em brand/logos/ e as imagens que coloquei em projects/[nome-do-projeto]/assets/.
 
 Regras:
@@ -22,10 +22,10 @@ Regras:
 
 ---
 
-## (b) Vídeo de divulgação de evento da LADES
+## (b) Vídeo de divulgação de evento
 
 ```text
-Vamos produzir um vídeo de divulgação de evento para a LADES na pasta projects/[nome-do-evento]/.
+Vamos produzir um vídeo de divulgação de evento na pasta projects/[nome-do-evento]/.
 
 Formato: [escolha: 9:16 vertical para Instagram/TikTok OU 16:9 horizontal para YouTube/telão] em 1080p 60fps, duração entre [25 e 40] segundos.
 Dados obrigatórios do evento:
@@ -40,7 +40,7 @@ Materiais: use brand/channel-style.md, brand/logos/ e as fotos/artes em projects
 Fluxo:
 1. Monte um roteiro objetivo (sem clichês genéricos) e um plano visual com cards animados com física de mola destacando data, tema e CTA.
 2. Me peça aprovação antes de gerar a narração e montar no HyperFrames.
-3. Use efeitos sonoros reais CC0 de sfx/ e um impacto/clique sob medida do Earshot MCP no encerramento com o logo da LADES, mixando tudo em -14 LUFS.
+3. Use efeitos sonoros reais CC0 de sfx/ e um impacto/clique sob medida do Earshot MCP no encerramento com o logo em brand/logos/, mixando tudo em -14 LUFS.
 4. Mostre a prévia no HyperFrames antes de exportar para projects/[nome-do-evento]/renders/.
 ```
 
@@ -94,7 +94,7 @@ O que preciso:
 ```text
 Quero usar como referência de estilo e ritmo [escolha: "o arquivo em projects/[nome-do-projeto]/references/[nome-do-arquivo.mp4]" OU "este vídeo do YouTube: [URL_DO_YOUTUBE] — baixe primeiro com .\.venv\Scripts\yt-dlp.exe para projects/[nome-do-projeto]/references/"].
 
-Quero criar um vídeo novo sobre [seu tema/assunto] na pasta projects/[nome-do-projeto]/ usando o mesmo estilo visual, ritmo de cortes, dinâmica de tipografia e sensação de áudio dessa referência — mas adaptado à identidade da LADES em brand/channel-style.md (e respeitando brand/piso.md).
+Quero criar um vídeo novo sobre [seu tema/assunto] na pasta projects/[nome-do-projeto]/ usando o mesmo estilo visual, ritmo de cortes, dinâmica de tipografia e sensação de áudio dessa referência — mas adaptado à identidade visual em brand/channel-style.md (e respeitando brand/piso.md).
 
 Passo a passo:
 1. Primeiro baixe a referência (se for URL, via yt-dlp em references/) e analise o vídeo (usando watch / rea-video), me devolvendo um resumo curto do ritmo, paleta, transições, tipo de tipografia e design de som dele.
@@ -102,4 +102,4 @@ Passo a passo:
 3. Só avance para a narração, animação 60fps no HyperFrames e mixagem com real-sfx + Earshot MCP depois que eu aprovar o plano.
 ```
 
-> **Direitos autorais:** vídeos baixados em `references/` servem apenas para análise de estilo/ritmo pelas skills `watch` e `rea-video`. Qualquer trecho reutilizado em vídeos públicos da LADES deve ter licença compatível (ex.: Creative Commons) ou autorização.
+> **Direitos autorais:** vídeos baixados em `references/` servem apenas para análise de estilo/ritmo pelas skills `watch` e `rea-video`. Qualquer trecho reutilizado em vídeos públicos deve ter licença compatível (ex.: Creative Commons) ou autorização.

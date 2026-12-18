@@ -1,5 +1,5 @@
-﻿# setup.ps1 — Instalador Reprodutível Windows (PowerShell 5.1+)
-# FrameCraft — Estúdio de Produção e Edição de Vídeos da LADES no Google Antigravity
+# setup.ps1 — Instalador Reprodutível Windows (PowerShell 5.1+)
+# FrameCraft — Estúdio de Produção e Edição de Vídeos no Google Antigravity
 #
 # Uso:
 #   .\scripts\setup.ps1                 # Instalação completa (interativa no merge do MCP)
@@ -17,7 +17,7 @@ $RepoRoot = (Resolve-Path (Join-Path $PSScriptRoot "..")).Path
 Set-Location $RepoRoot
 
 Write-Host "=================================================================" -ForegroundColor Cyan
-Write-Host "  FrameCraft (LADES) — Setup Completo (Estúdio de Vídeo)         " -ForegroundColor Cyan
+Write-Host "  FrameCraft — Setup Completo (Estúdio de Vídeo)                 " -ForegroundColor Cyan
 Write-Host "=================================================================" -ForegroundColor Cyan
 Write-Host "Diretório do repositório: $RepoRoot" -ForegroundColor DarkGray
 Write-Host ""
@@ -317,6 +317,6 @@ Write-Host "=================================================================" -
 Write-Host "  Setup concluído! Próximos passos:" -ForegroundColor Green
 Write-Host "  1. REINICIE o Google Antigravity para ativar o servidor MCP 'earshot'." -ForegroundColor White
 Write-Host "  2. (Opcional) Cole sua chave gratuita do Google AI Studio em .env para usar Gemini Flash TTS (gemini-3.8-flash-tts)." -ForegroundColor White
-Write-Host "  3. Complete brand/channel-style.md com cores, fontes e logos da LADES." -ForegroundColor White
+Write-Host "  3. Complete brand/channel-style.md com cores, fontes e logos da sua marca." -ForegroundColor White
 Write-Host "  4. Leia docs/01-instalacao.md e docs/02-video-do-zero.md para começar!" -ForegroundColor White
 Write-Host "=================================================================" -ForegroundColor Green

@@ -128,7 +128,7 @@ Entregue o link clicável do vídeo pronto (e do arquivo de legenda pro YouTube,
 
 ---
 
-## Fluxo Integrado da LADES (Narração por IA, Motion 60fps e SFX Reais)
+## Fluxo Integrado do FrameCraft (Narração por IA, Motion 60fps e SFX Reais)
 
 Use estas integrações nos bastidores sempre que o projeto envolver criação do zero, narração por IA ou camada de efeitos sonoros:
 
@@ -145,4 +145,4 @@ Use estas integrações nos bastidores sempre que o projeto envolver criação d
    - Para baixar um vídeo do YouTube como referência de estilo/ritmo em `references/` ou `projects/<nome>/references/`, use:
      `.\.venv\Scripts\yt-dlp.exe -f "bv*[ext=mp4]+ba[ext=m4a]/b[ext=mp4]" --merge-output-format mp4 -o "projects/<nome>/references/%(title)s.%(ext)s" "<URL>"`
    - Para baixar apenas um trecho específico para `projects/<nome>/raw/` quando necessário, use `--download-sections "*MM:SS-MM:SS"`.
-   - **Direitos autorais (regra obrigatória):** vídeos baixados em `references/` servem apenas para análise de estilo/ritmo pelas skills `watch` e `rea-video`. Qualquer trecho reutilizado em vídeos públicos da LADES deve possuir licença compatível (ex.: Creative Commons) ou autorização do autor.
+   - **Direitos autorais (regra obrigatória):** vídeos baixados em `references/` servem apenas para análise de estilo/ritmo pelas skills `watch` e `rea-video`. Qualquer trecho reutilizado em vídeos públicos deve possuir licença compatível (ex.: Creative Commons) ou autorização do autor.

@@ -33,7 +33,7 @@ Funciona imediatamente sem criar conta nem chave, com vozes neurais em PT-BR e g
 
 ```powershell
 .\.venv\Scripts\python.exe scripts/narrate.py `
-  --text "Bem-vindos ao canal oficial da LADES!" `
+  --text "Bem-vindos ao canal! Hoje vamos ver como montar vídeos incríveis." `
   --out projects/meu-video/assets/voz.mp3 `
   --engine edge `
   --voice pt-BR-AntonioNeural `
@@ -49,7 +49,7 @@ Funciona imediatamente sem criar conta nem chave, com vozes neurais em PT-BR e g
 
 ---
 
-### Opção 3: Voz humana gravada por um membro da LADES
+### Opção 3: Voz humana gravada por você
 Se preferir gravar no microfone ou celular:
 1. Salve o áudio em `projects/<nome>/raw/voz.wav` (ou `.mp3` / `.m4a`).
 2. Avise no chat do Antigravity: *"Use a narração humana que coloquei em `projects/<nome>/raw/voz.wav`, limpa as pausas e sincroniza as cenas pela fala."*

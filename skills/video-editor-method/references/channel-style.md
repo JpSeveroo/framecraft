@@ -1,15 +1,15 @@
-# Identidade Visual & Regras Editoriais — LADES
+# Identidade Visual & Regras Editoriais
 
-> **Template da LADES:** preencha os campos entre colchetes `[...]` abaixo antes de produzir o primeiro vídeo oficial.
+> **Template da Marca / Canal:** preencha os campos entre colchetes `[...]` abaixo antes de produzir seu primeiro vídeo oficial.
 > Enquanto estiver em branco, o Google Antigravity usa o tema neutro padrão (**Preto Cinema**) como base segura.
 
 ---
 
-## 1. Sobre a Liga
-- **Nome completo:** LADES — Liga Acadêmica de Desenvolvimento e Engenharia de Software
-- **Sigla / arroba:** LADES / `[@ARROBA_DA_LIGA]`
-- **Instituição / curso:** `[UNIVERSIDADE / CURSO]`
-- **Propósito dos vídeos:** `[EX.: divulgar eventos, explicar conceitos técnicos, cobrir palestras e hackathons]`
+## 1. Sobre a Marca / Canal
+- **Nome completo:** `[NOME_DA_MARCA_OU_CANAL]`
+- **Sigla / arroba:** `[SIGLA]` / `[@SEU_ARROBA]`
+- **Área / segmento:** `[EX.: tecnologia, educação, produto, criador independente]`
+- **Propósito dos vídeos:** `[EX.: divulgar eventos, explicar conceitos técnicos, cobrir palestras, tutoriais e Reels]`
 
 ---
 
@@ -23,8 +23,8 @@
 | `--brand-surface` | Cards e superfícies | `#141417` *(ex.: `[COR_SUPERFICIE]`)* |
 | `--brand-fg` | Texto principal | `#fafafa` *(ex.: `[COR_TEXTO_PRINCIPAL]`)* |
 | `--brand-muted` | Texto secundário / legendas | `#a1a1aa` *(ex.: `[COR_TEXTO_SECUNDARIO]`)* |
-| `--brand-accent` | Cor principal de destaque da liga | `[COR_PRIMARIA_DA_LIGA]` *(fallback: `#34d399`)* |
-| `--brand-accent-2` | Cor secundária de apoio (opcional) | `[COR_SECUNDARIA_DA_LIGA]` |
+| `--brand-accent` | Cor principal de destaque da marca | `[COR_PRIMARIA]` *(fallback: `#34d399`)* |
+| `--brand-accent-2` | Cor secundária de apoio (opcional) | `[COR_SECUNDARIA]` |
 | `--brand-border` | Bordas sutis de cards | `rgba(255, 255, 255, 0.16)` |
 
 ---
@@ -35,12 +35,12 @@
 - **Números, códigos e timecodes:** `ui-monospace, monospace` (peso `700`, tracking `0.14em`)
 
 > **Regra técnica obrigatória (HyperFrames Check):**
-> Sempre declare `@font-face` apontando para o arquivo `.woff2` local (ou carregue explicitamente da lista auto-resolvida) para qualquer fonte personalizada. Caso não haja `.woff2` da fonte da liga disponível, use estritamente pilhas seguras do sistema (`system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif` e `ui-monospace, monospace`) para passar com **0 erros** no `npx hyperframes check`.
+> Sempre declare `@font-face` apontando para o arquivo `.woff2` local (ou carregue explicitamente da lista auto-resolvida) para qualquer fonte personalizada. Caso não haja `.woff2` da fonte da marca disponível, use estritamente pilhas seguras do sistema (`system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif` e `ui-monospace, monospace`) para passar com **0 erros** no `npx hyperframes check`.
 
 ---
 
 ## 4. Logos e Marcas (`[LOGOS]`)
-- Coloque os arquivos oficiais da liga em `brand/logos/`:
+- Coloque os arquivos de logo em `brand/logos/`:
   - `[LOGO_CLARA.svg / .png]` — versão branca/clara para fundos escuros
   - `[LOGO_ESCURA.svg / .png]` — versão escura para fundos claros
   - `[ICONE_QUADRADO.png]` — marca reduzida para selos e encerramentos
