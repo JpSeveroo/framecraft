@@ -42,8 +42,10 @@ Você tem **duas formas** de alimentar a biblioteca:
    ```powershell
    .\.venv\Scripts\python.exe scripts/ref_library.py fetch "<URL_DO_VIDEO>" --name estilo-tipografia
    ```
+   > **E se o Instagram (ou outra plataforma) barrar o link?**
+   > O FrameCraft **isola o erro automaticamente** sem interromper outros downloads: ele avisa no chat que aquele link não pôde ser baixado e registra o endereço + nome sugerido em `references/inbox/_pendentes_manual.md` (ignorado pelo Git) para você colocar o `.mp4` manualmente depois.
 
-Para ver a qualquer momento quais vídeos estão esperando análise e quais fichas já foram criadas:
+Para ver a qualquer momento quais vídeos estão esperando análise, quais fichas já foram criadas e se existe algum link barrado aguardando envio manual:
 
 ```powershell
 .\.venv\Scripts\python.exe scripts/ref_library.py status

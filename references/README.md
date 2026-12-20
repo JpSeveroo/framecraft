@@ -20,6 +20,7 @@ references/
   ```powershell
   .\.venv\Scripts\python.exe scripts/ref_library.py fetch "<URL>" --name nome-da-referencia
   ```
+  > **Se algum link for barrado (ex.: Instagram pedindo login):** o download falha de forma isolada sem quebrar nada — o agente te avisa qual vídeo não pôde ser baixado e registra o link em `references/inbox/_pendentes_manual.md` (fora do Git) para você salvar o `.mp4` manualmente em `references/inbox/` quando quiser.
 
 ### 2. Peça no chat para estudar
 Mande no chat do Google Antigravity:

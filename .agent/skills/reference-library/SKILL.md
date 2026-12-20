@@ -20,6 +20,10 @@ Esta skill transforma vídeos de referência soltos em **memória criativa cumul
   ```powershell
   .\.venv\Scripts\python.exe scripts/ref_library.py fetch "<URL>" --name "<slug-descritivo>"
   ```
+- **Regra para links barrados (ex.: Instagram exigindo login / rate-limit):**
+  - Se algum link falhar no download automático (`[BARRADO]`), **NÃO interrompa o fluxo dos demais vídeos** nem tente contornar login/CAPTCHA.
+  - O script `ref_library.py` já isola o erro localmente em `references/inbox/_pendentes_manual.md` (ignorado pelo Git).
+  - Informe claramente ao usuário em português qual vídeo foi barrado e qual nome/caminho (`references/inbox/<slug>.mp4`) usar quando ele quiser colocar manualmente depois.
 - Se o usuário já colocou arquivos em `references/inbox/`, liste os pendentes:
   ```powershell
   .\.venv\Scripts\python.exe scripts/ref_library.py status
@@ -27,7 +31,7 @@ Esta skill transforma vídeos de referência soltos em **memória criativa cumul
 - **Regra de direitos autorais:** vídeos em `references/inbox/` servem exclusivamente para análise de técnica, ritmo, motion e som. Nunca copie textos, marcas ou trechos protegidos.
 
 ### 2. Estudar o vídeo (Engenharia Reversa de Motion e Edição)
-Para cada vídeo pendente, use as skills `watch` e `rea-video` nos bastidores (e **`reanimate`** quando o usuário pedir para **clonar uma animação ou movimento específico quadro a quadro** em código GSAP/CSS/WebGL) para extrair:
+Para cada vídeo pendente, use as skills `watch` (preferencialmente sobre o `.mp4` local já em `references/inbox/`; se passar URL direto ao `watch.py`, inclua `.venv\Scripts` no `PATH` da sessão) e `rea-video` nos bastidores (e **`reanimate`** quando o usuário pedir para **clonar uma animação ou movimento específico quadro a quadro** em código GSAP/CSS/WebGL) para extrair:
 1. **Gancho (0–3s):** o que captura atenção imediatamente (movimento, contraste, pergunta visual, corte).
 2. **Ritmo e Cortes:** duração média dos planos, cadência, pausas dramáticas.
 3. **Física de Motion e Coreografia:** sensação das curvas/springs (seco, elástico, pesado, fluido), stagger entre elementos, antecipação e transições (match cut, morph, wipe, zoom).

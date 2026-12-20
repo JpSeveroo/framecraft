@@ -3,19 +3,24 @@
 Gerenciador da Biblioteca Viva de Referências do FrameCraft.
 
 Subcomandos:
-  status                         Lista vídeos em references/inbox/ e fichas em references/studies/
-  fetch <URL> [--name <slug>]    Baixa vídeo de referência para references/inbox/ via yt-dlp local
+  status                                  Lista vídeos em references/inbox/, fichas em studies/ e falhas manuais
+  fetch <URL> [URL2 ...] [--name <slug>]  Baixa 1 ou mais vídeos de referência para references/inbox/ via yt-dlp local.
+                                          Se algum link for barrado (ex.: Instagram exigindo login), isola o erro em
+                                          references/inbox/_pendentes_manual.md sem interromper os demais.
+  clear-failed                            Limpa a lista local de downloads barrados (_pendentes_manual.md)
 """
 
 from __future__ import annotations
 
 import argparse
+import datetime as dt
 import re
 import subprocess
 import sys
 from pathlib import Path
 
 VIDEO_EXTS = {".mp4", ".mov", ".mkv", ".webm", ".avi", ".m4v"}
+FAILED_LOG_NAME = "_pendentes_manual.md"
 
 
 def repo_root() -> Path:
@@ -41,10 +46,46 @@ def find_ytdlp(root: Path) -> Path:
     )
 
 
+def summarize_error(stderr_text: str) -> str:
+    lines = [ln.strip() for ln in stderr_text.splitlines() if ln.strip()]
+    error_lines = [ln for ln in lines if "ERROR:" in ln]
+    raw = error_lines[-1] if error_lines else (lines[-1] if lines else "Erro desconhecido no yt-dlp")
+    low = raw.lower()
+    if any(k in low for k in ("login", "cookies", "rate-limit", "sign in", "authentication", "private")):
+        return f"Plataforma bloqueou acesso sem login / rate-limit ({raw})"
+    if any(k in low for k in ("unsupported url", "no video formats")):
+        return f"URL não suportada ou sem vídeo disponível ({raw})"
+    return raw
+
+
+def record_failed_download(inbox_dir: Path, url: str, suggested_name: str | None, reason: str) -> Path:
+    log_path = inbox_dir / FAILED_LOG_NAME
+    if not log_path.is_file():
+        header = (
+            "# Vídeos Barrados no Download Automático (Colocar Manualmente)\n\n"
+            "> Arquivo local ignorado pelo Git (`references/inbox/*`).\n"
+            "> Quando um link (ex.: Instagram) bloqueia o download automático, o erro fica isolado aqui "
+            "para você baixar manualmente e salvar o `.mp4` em `references/inbox/`.\n\n"
+        )
+        log_path.write_text(header, encoding="utf-8")
+
+    stamp = dt.datetime.now().strftime("%Y-%m-%d %H:%M")
+    filename_hint = f"`references/inbox/{slugify(suggested_name)}.mp4`" if suggested_name else "`references/inbox/<nome-curto>.mp4`"
+    entry = (
+        f"- **[{stamp}]** {url}\n"
+        f"  - **Motivo:** {reason}\n"
+        f"  - **Onde salvar manualmente:** {filename_hint}\n"
+    )
+    with log_path.open("a", encoding="utf-8") as fh:
+        fh.write(entry)
+    return log_path
+
+
 def cmd_status(root: Path) -> int:
     inbox_dir = root / "references" / "inbox"
     studies_dir = root / "references" / "studies"
     playbook = root / "references" / "motion-playbook.md"
+    failed_log = inbox_dir / FAILED_LOG_NAME
 
     inbox_dir.mkdir(parents=True, exist_ok=True)
     studies_dir.mkdir(parents=True, exist_ok=True)
@@ -86,38 +127,76 @@ def cmd_status(root: Path) -> int:
         for s in studies:
             print(f"  - references/studies/{s.name}")
 
+    if failed_log.is_file():
+        lines = [ln for ln in failed_log.read_text(encoding="utf-8").splitlines() if ln.startswith("- **[")]
+        if lines:
+            print(f"\n[Links barrados aguardando upload manual: {len(lines)}]")
+            print(f"  Veja detalhes em: references/inbox/{FAILED_LOG_NAME}")
+            for ln in lines[-5:]:
+                print(f"  {ln}")
+
     return 0
 
 
-def cmd_fetch(root: Path, url: str, name: str | None) -> int:
+def cmd_fetch(root: Path, urls: list[str], name: str | None) -> int:
     inbox_dir = root / "references" / "inbox"
     inbox_dir.mkdir(parents=True, exist_ok=True)
-
     ytdlp = find_ytdlp(root)
-    if name:
-        out_tpl = str(inbox_dir / f"{slugify(name)}.%(ext)s")
+
+    ok_count = 0
+    failed_items: list[tuple[str, str]] = []
+
+    for idx, url in enumerate(urls, start=1):
+        item_name = None
+        if name:
+            item_name = slugify(name) if len(urls) == 1 else f"{slugify(name)}-{idx}"
+            out_tpl = str(inbox_dir / f"{item_name}.%(ext)s")
+        else:
+            out_tpl = str(inbox_dir / "%(title).80s.%(ext)s")
+
+        cmd = [
+            str(ytdlp),
+            "-f",
+            "bv*[ext=mp4]+ba[ext=m4a]/b[ext=mp4]/b",
+            "--merge-output-format",
+            "mp4",
+            "--no-playlist",
+            "-o",
+            out_tpl,
+            url,
+        ]
+        print(f"[{idx}/{len(urls)}] Baixando referência para references/inbox/ : {url}")
+        res = subprocess.run(cmd, capture_output=True, text=True)
+
+        if res.returncode == 0:
+            ok_count += 1
+            print(f"  [OK] Download concluído!")
+        else:
+            reason = summarize_error(res.stderr or res.stdout)
+            log_path = record_failed_download(inbox_dir, url, item_name, reason)
+            failed_items.append((url, reason))
+            print(f"  [BARRADO] Não foi possível baixar este link automaticamente.")
+            print(f"            Motivo: {reason}")
+            print(f"            Erro isolado registrado em: {log_path.relative_to(root)}")
+            hint = f"references/inbox/{item_name}.mp4" if item_name else "references/inbox/<nome-curto>.mp4"
+            print(f"            Ação manual: baixe o vídeo e salve em {hint}")
+
+    print("\n=== Resumo do Download ===")
+    print(f"Baixados com sucesso: {ok_count}/{len(urls)} | Barrados (isolados para envio manual): {len(failed_items)}")
+    if ok_count > 0:
+        print('Próximo passo no chat: "Estuda os vídeos pendentes em references/inbox/ e atualiza meu motion-playbook.md"')
+
+    # Retorna 0 se pelo menos 1 baixou (ou se o erro foi isolado com sucesso), ou 2 se todos falharam
+    return 0 if ok_count > 0 else 2
+
+
+def cmd_clear_failed(root: Path) -> int:
+    failed_log = root / "references" / "inbox" / FAILED_LOG_NAME
+    if failed_log.is_file():
+        failed_log.unlink()
+        print(f"[OK] Removido: {failed_log.relative_to(root)}")
     else:
-        out_tpl = str(inbox_dir / "%(title).80s.%(ext)s")
-
-    cmd = [
-        str(ytdlp),
-        "-f",
-        "bv*[ext=mp4]+ba[ext=m4a]/b[ext=mp4]/b",
-        "--merge-output-format",
-        "mp4",
-        "--no-playlist",
-        "-o",
-        out_tpl,
-        url,
-    ]
-    print("Baixando vídeo de referência para references/inbox/ ...")
-    res = subprocess.run(cmd)
-    if res.returncode != 0:
-        print("Falha ao baixar referência com yt-dlp.", file=sys.stderr)
-        return res.returncode
-
-    print("\nDownload concluído! Agora peça no chat do Antigravity:")
-    print('  "Estuda os vídeos pendentes em references/inbox/ e atualiza meu motion-playbook.md"')
+        print("Nenhum registro de download barrado para limpar.")
     return 0
 
 
@@ -127,11 +206,13 @@ def main() -> int:
     )
     sub = parser.add_subparsers(dest="command", required=True)
 
-    sub.add_parser("status", help="Mostra vídeos pendentes em inbox/ e fichas já criadas.")
+    sub.add_parser("status", help="Mostra vídeos pendentes em inbox/, fichas já criadas e links barrados.")
 
-    p_fetch = sub.add_parser("fetch", help="Baixa um vídeo de referência por URL para references/inbox/.")
-    p_fetch.add_argument("url", help="URL do vídeo (YouTube, Instagram, TikTok, etc.)")
-    p_fetch.add_argument("--name", help="Nome curto (slug) para salvar o arquivo (ex.: estilo-apple)")
+    p_fetch = sub.add_parser("fetch", help="Baixa 1 ou mais vídeos de referência por URL para references/inbox/.")
+    p_fetch.add_argument("urls", nargs="+", help="URL(s) do(s) vídeo(s) (YouTube, Instagram, TikTok, etc.)")
+    p_fetch.add_argument("--name", help="Nome curto (slug) opcional para salvar o arquivo (ex.: estilo-apple)")
+
+    sub.add_parser("clear-failed", help="Limpa o registro local de downloads barrados (_pendentes_manual.md).")
 
     args = parser.parse_args()
     root = repo_root()
@@ -139,7 +220,9 @@ def main() -> int:
     if args.command == "status":
         return cmd_status(root)
     if args.command == "fetch":
-        return cmd_fetch(root, args.url, args.name)
+        return cmd_fetch(root, args.urls, args.name)
+    if args.command == "clear-failed":
+        return cmd_clear_failed(root)
     return 1
 
 
