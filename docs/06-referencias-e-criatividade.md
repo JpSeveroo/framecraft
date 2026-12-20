@@ -125,11 +125,28 @@ Para combater isso, o FrameCraft integra a skill open-source **[`mankidev/antial
 * *"Essa cena 2 ficou muito genérica / cara de IA. Refaz a direção visual usando `antialgorithm` com algo mais ligado ao tema."*
 * *"Me dá 3 ideias de gancho visual nos primeiros 2 segundos que fujam do clichê de card centralizado."*
 
-Veja modelos prontos para copiar e colar em [05 — Biblioteca de Prompts Prontos](05-prompts-prontos.md) (seções **(f)** e **(g)**).
+Veja modelos prontos para copiar e colar em [05 — Biblioteca de Prompts Prontos](05-prompts-prontos.md) (seções **(f)** a **(i)**).
 
 ---
 
-## 🔒 Parte 3 — Git, Privacidade e Direitos Autorais
+## ⚡ Parte 3 — Pacote Avançado de Motion, Estilos, Batidas e Matemática
+
+Além da Biblioteca Viva e do `antialgorithm`, o FrameCraft agora integra **6 ferramentas especializadas** que trabalham juntas sem sair do motor **HyperFrames 60fps**:
+
+| Ferramenta | Quando usar no chat | Exemplo de pedido |
+| :--- | :--- | :--- |
+| **`motionmaxxing`** | Reels, promos, *launch films* e anúncios com acabamento de estúdio no **HyperFrames + GSAP** (curvas medidas + gates de qualidade). | *"Aplica o padrão do `motionmaxxing` nesse Reels para refinar as curvas, timing e contraste antes do render."* |
+| **`LottieFiles/motion-design-skill`** | Qualquer animação de UI, cards ou tipografia que precisa de peso, antecipação e zero "cara de robô". | *"Revisa as entradas da cena 2 com os 7 princípios da `motion-design-skill` para ficar mais fluido."* |
+| **`reanimate`** | Quando você quer **clonar um movimento específico** de um vídeo, GIF ou site quadro a quadro em código GSAP/CSS. | *"Usa o `reanimate` para replicar a transição de 00:02 a 00:05 de `references/inbox/ref.mp4` com o meu texto."* |
+| **`huashu-art-motion`** | Vídeos explicativos estilo **Vox, Kurzgesagt, Whiteboard** ou estéticas artísticas (nanquim, Bauhaus, editorial) — sempre renderizados no **HyperFrames**. | *"Usa uma gramática estilo Vox do `huashu-art-motion` dentro do HyperFrames para explicar esse conceito."* |
+| **`librosa` (`scripts/detect_beats.py`)** | Travar cortes, zooms, transições e palavras exatamente no BPM e batidas da música de fundo. | *"Roda `detect_beats.py` na trilha em `assets/musica.mp3` e sincroniza os cortes principais nos compassos."* |
+| **`Manim` (`manim-inserts`)** | Fórmulas, gráficos, vetores, matrizes, algoritmos e provas estilo **3Blue1Brown** em 1080p 60fps compostos dentro do HyperFrames. | *"Cria uma cena no Manim animando essa função/grafo em 60fps e encaixa no segundo 10 da composição HyperFrames."* |
+
+> **Nota sobre LaTeX no Manim:** gráficos (`Axes`, `NumberPlane`), vetores, geometria, `Text`, `MarkupText` e fórmulas Unicode funcionam sem nenhuma instalação extra. Para equações LaTeX complexas (`MathTex`), basta ter o MiKTeX instalado no Windows (`winget install -e --id MiKTeX.MiKTeX`).
+
+---
+
+## 🔒 Parte 4 — Git, Privacidade e Direitos Autorais
 
 | Caminho | Vai para o Git? | Por quê |
 | :--- | :---: | :--- |

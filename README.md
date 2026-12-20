@@ -66,9 +66,9 @@ flowchart LR
 
 | Camada | Ferramentas & Skills | Papel no fluxo |
 | :--- | :--- | :--- |
-| **🧠 Orquestração & Edição** | **Google Antigravity** · `.agent/skills/video-editor-method` · `reference-library` · `antialgorithm` · `rough-cut` · `storyboard` · `rea-video` · `watch` · **`yt-dlp`** | Conduz o vídeo em português no chat, evita clichês criativos (`antialgorithm`), acumula repertório de referências (`motion-playbook.md`), decupa gravações e coordena todas as etapas. |
-| **🎞️ Motion Graphics 60fps** | **HyperFrames** (`npx hyperframes`) · **PromptMotion** (`motion-designer`, `kinetic-typography`, `launch-film`, `session-story`, `interactive-explainer`) · `threejs-*` · `shot-director` / `still-to-film` | Renderiza composições 1080p (`16:9` ou `9:16`) a 60fps determinísticos com física de mola analítica (*springs*), contraste WCAG AA e prévia interativa. |
-| **✂️ Transcrição & Cortes** | **FFmpeg / FFprobe** · **`faster-whisper`** (local na `.venv`) · `scripts/transcribe.py`, `audit_cuts.py`, `apply_cuts.py`, `reframe.py`, `check_parado.py` | Transcreve fala em PT-BR palavra por palavra, remove silêncios/gaguejos e aplica cortes exatos sincronizados. |
+| **🧠 Orquestração & Edição** | **Google Antigravity** · `.agent/skills/video-editor-method` · `reference-library` · `antialgorithm` · `reanimate` · `rough-cut` · `storyboard` · `rea-video` · `watch` · **`yt-dlp`** | Conduz o vídeo em português no chat, evita clichês criativos (`antialgorithm`), acumula repertório (`motion-playbook.md`), clona movimentos quadro a quadro (`reanimate`) e decupa gravações. |
+| **🎞️ Motion, Estilos & Matemática 60fps** | **HyperFrames** (`npx hyperframes`) · **`motionmaxxing`** · **`motion-design-skill`** (LottieFiles) · **`huashu-art-motion`** · **PromptMotion** (5 skills) · **`Manim`** (`manim-inserts`) · `threejs-*` · `shot-director` / `still-to-film` | Renderiza composições 1080p (`16:9` ou `9:16`) a 60fps determinísticos com curvas medidas profissionalmente, 7 princípios anti-robô, estilos artísticos/Vox/Kurzgesagt, 3D leve e cenas matemáticas estilo 3Blue1Brown. |
+| **✂️ Transcrição, Cortes & Beats** | **FFmpeg / FFprobe** · **`faster-whisper`** · **`librosa`** (`scripts/detect_beats.py`) · `scripts/transcribe.py`, `audit_cuts.py`, `apply_cuts.py`, `reframe.py`, `check_parado.py` | Transcreve fala em PT-BR palavra por palavra, remove silêncios/gaguejos, detecta BPM/batidas da música e aplica cortes sincronizados no ritmo. |
 | **🎙️ Narração por IA** | **`scripts/narrate.py`** — **Gemini Flash TTS (`gemini-3.8-flash-tts`)** (padrão via chave gratuita `.env`) + **fallback `edge-tts`** (sem API key, PT-BR + `.srt`) | Gera narrações expressivas em português brasileiro ou trabalha diretamente com voz humana real em `raw/`. |
 | **🔊 Efeitos Sonoros (SFX)** | **`scripts/fetch_sfx.py`** (Openverse Freesound CC0 + Kenney.nl CC0) · **`real-sfx`** (`from_hyperframes.py` + `mix.py`) · **Earshot MCP** (`earshot.exe mcp`) | Sincroniza efeitos sonoros reais quadro a quadro nas transições, cria foley/UI sob medida via MCP e normaliza em `-14 LUFS`. |
 
@@ -156,16 +156,18 @@ framecraft/
 │   ├── inbox/                             # Solte aqui seus vídeos de referência (.mp4/.mov/.webm)
 │   └── studies/                           # Fichas técnicas (.md) extraídas de cada vídeo estudado
 ├── templates/                             # Templates base HyperFrames (16:9 e 9:16)
-├── scripts/                               # Utilitários locais (setup, narração, SFX, referências, cortes, legendas)
+├── scripts/                               # Utilitários locais (setup, narração, SFX, beats, referências, cortes, legendas)
 │   ├── setup.ps1                          # Instalador reprodutível em 1 comando no Windows
 │   ├── ref_library.py                     # Gerencia references/inbox/ (status e download via yt-dlp)
+│   ├── detect_beats.py                    # Detecta BPM, batidas e picos da música com librosa (beat-sync 60fps)
 │   ├── narrate.py                         # Gemini Flash TTS (gemini-3.8-flash-tts) + fallback edge-tts (+ .srt)
 │   ├── fetch_sfx.py                       # Download CC0 (Openverse Freesound + Kenney.nl)
 │   └── transcribe.py / audit_cuts.py / apply_cuts.py / reframe.py / inject_captions.py / check_parado.py
 │
 ├── .agent/skills/                         # Skills nativas do estúdio (versionadas no Git)
 │   ├── video-editor-method/               # Skill principal do método de edição e motion
-│   └── reference-library/                 # Skill da Biblioteca Viva de Referências (estudo + playbook)
+│   ├── reference-library/                 # Skill da Biblioteca Viva de Referências (estudo + playbook)
+│   └── manim-inserts/                     # Skill de cenas matemáticas/fórmulas 60fps (Manim -> HyperFrames)
 ├── .agents/skills/                        # Skills externas instaladas pelo setup.ps1 (ignorado no Git)
 ├── sfx/                                   # Biblioteca local de SFX CC0 + catalog.json (ignorado no Git)
 ├── .venv/                                 # Ambiente Python gerenciado via uv (ignorado no Git)
@@ -216,6 +218,11 @@ O FrameCraft combina e adapta ferramentas abertas da comunidade — respeite a l
 | :--- | :---: | :--- |
 | **[guilhermelaz/antigravity-video-editor](https://github.com/guilhermelaz/antigravity-video-editor)** | MIT | Base do método guiado de edição local no Antigravity e scripts de corte/transcrição. |
 | **[mankidev/antialgorithm](https://github.com/mankidev/antialgorithm)** | MIT | Skill de direção criativa anti-clichê que evita soluções genéricas e registra variação entre projetos. |
+| **[Tejashmakwana/motionmaxxing](https://github.com/Tejashmakwana/motionmaxxing)** | Open-Source | Protocolo sênior de motion design para HyperFrames + GSAP com curvas medidas e portões de qualidade. |
+| **[LottieFiles/motion-design-skill](https://github.com/LottieFiles/motion-design-skill)** | Open-Source | 7 princípios clássicos de motion design para animações orgânicas sem cara de robô. |
+| **[NiazMorshed2007/reanimate](https://github.com/NiazMorshed2007/reanimate)** | Open-Source | Engenharia reversa e clonagem de animações quadro a quadro em código (GSAP/CSS/WebGL). |
+| **[alchaincyf/huashu-art-motion](https://github.com/alchaincyf/huashu-art-motion)** | Open-Source | Catálogo de estilos artísticos e gramáticas de vídeos explicativos (Vox, Kurzgesagt, editorial). |
+| **[ManimCommunity/manim](https://github.com/ManimCommunity/manim)** & **[librosa](https://github.com/librosa/librosa)** | MIT / ISC | Cenas matemáticas/científicas em 60fps estilo 3Blue1Brown e detecção de BPM/batidas para sincronia musical. |
 | **[HyperFrames](https://hyperframes.studio/)** | Open-Source | Motor de composição, prévia interativa, auditoria WCAG/layout e renderização 60fps. |
 | **[PromptMotion](https://promptmotion.io/skills)** | CC0 / MIT / CC-BY | Skills de motion graphics 60fps (`motion-designer`, `kinetic-typography`, `launch-film`, `session-story`, `interactive-explainer`). |
 | **[Clipwing / real-sfx](https://github.com/Clipwing/skills)** | MIT / CC0 | Extração de momentos do HyperFrames e mixagem frame-exact em `-14 LUFS` (+ `uisfx` CC0). |

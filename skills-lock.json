@@ -7,11 +7,32 @@
       "source": "mankidev/antialgorithm",
       "sourceType": "github"
     },
+    "huashu-art-motion": {
+      "commit": "ca7faa69ef7fd4e811a097ed4363d04810767157",
+      "computedHash": "93b80f891e3eb0bbd5baa4222daaeb14960098f0a9cb002e0468e210f507cd10",
+      "skillPath": "SKILL.md",
+      "source": "alchaincyf/huashu-art-motion",
+      "sourceType": "github"
+    },
+    "motionmaxxing": {
+      "commit": "8c8ec0f2a6f6c9a0da15cd24f7b1298ab298368c",
+      "computedHash": "7b72654564c77dc2c0faee415835589529bc38aa6ae0d9e1100a51fed2c26d3e",
+      "skillPath": "SKILL.md",
+      "source": "Tejashmakwana/motionmaxxing",
+      "sourceType": "github"
+    },
     "rea-video": {
       "commit": "f3069512874086cb3f98d94c87a9e64300a61396",
       "computedHash": "d0c8be1eeb4cd3280e3a1fbbdcc919e959c4d3b5b4c7a2e08b7f30473bcd7e24",
       "skillPath": "skills/rea-video/SKILL.md",
       "source": "JuneYaooo/rea-video",
+      "sourceType": "github"
+    },
+    "reanimate": {
+      "commit": "3f7a55a2986a84ca2173e86ee9127eefe31d046d",
+      "computedHash": "5c7f0f2362037d5a45ae799c54ae427631d797c2b8ce0c32cdfde111883b3e1c",
+      "skillPath": "skills/reanimate/SKILL.md",
+      "source": "NiazMorshed2007/reanimate",
       "sourceType": "github"
     },
     "rough-cut": {

@@ -13,6 +13,8 @@ node_modules/
 
 # Biblioteca local de efeitos sonoros CC0 (baixada por scripts/fetch_sfx.py)
 sfx/
+# Saída temporária padrão do Manim (caso rodado sem --media_dir)
+media/
 
 # Projetos locais, referências baixadas e arquivos pesados de mídia (preserva apenas projects/_template/ e .gitkeep)
 projects/*

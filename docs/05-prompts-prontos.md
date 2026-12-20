@@ -133,3 +133,27 @@ Quero um visual realmente autoral — nada de card genérico de IA.
 2. Mantenha a identidade de brand/channel-style.md e o piso técnico de brand/piso.md (60fps determinístico, contraste WCAG AA, máximo 2s parado).
 3. Me mostre primeiro o conceito, roteiro e storyboard cena a cena antes de animar no HyperFrames.
 ```
+
+---
+
+## (h) Clonar uma animação específica quadro a quadro (`reanimate`)
+
+```text
+Quero recriar a animação de [descreva o trecho: ex. "entrada do card nos primeiros 4 segundos" ou "transição de texto em 00:12"] que está em [caminho do arquivo em references/inbox/... OU URL].
+
+Use a skill reanimate para extrair o timing e as curvas de movimento quadro a quadro e trazer essa animação para a nossa composição no HyperFrames (adaptada com o meu texto e as cores de brand/channel-style.md).
+```
+
+---
+
+## (i) Vídeo explicativo com matemática / fórmulas estilo 3Blue1Brown (`Manim` + `HyperFrames`)
+
+```text
+Vamos criar um vídeo explicativo em [16:9 ou 9:16, 1080p 60fps] na pasta projects/[nome-do-projeto]/ explicando [ex.: "Como funciona o Gradiente Descendente" ou "O que é Transformada de Fourier"].
+
+Instruções:
+1. Use a skill manim-inserts (.venv\Scripts\manim.exe) para gerar as cenas matemáticas/gráficos/fórmulas em 1080p 60fps alinhadas às cores de brand/channel-style.md e salve os clipes em projects/[nome-do-projeto]/assets/.
+2. Monte o vídeo completo no HyperFrames combinando os clipes do Manim com narração em PT-BR (scripts/narrate.py), tipografia cinética limpa (motionmaxxing + motion-design-skill) e SFX reais sutis (--voice-safe).
+3. Se houver trilha sonora em assets/, rode scripts/detect_beats.py para sincronizar as viradas principais na batida.
+4. Me mostre o roteiro visual antes de renderizar as cenas do Manim e abra a prévia do HyperFrames antes da exportação final.
+```

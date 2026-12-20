@@ -120,6 +120,11 @@ Entregue o link clicável do vídeo pronto (e do arquivo de legenda pro YouTube,
 ---
 
 ## Skills Complementares (uso sob demanda nos bastidores)
+- **`motionmaxxing`:** direção sênior de motion design nativo para **HyperFrames + GSAP** (protocolo de 10 etapas, curvas medidas profissionalmente e portões de qualidade contra AI slop).
+- **`motion-design` (`LottieFiles/motion-design-skill`):** os 7 princípios clássicos de motion design (peso, antecipação, curvas orgânicas e hierarquia espacial) para eliminar movimentos robóticos.
+- **`huashu-art-motion`:** catálogo de 36+ estilos artísticos (nanquim, Bauhaus, editorial, pintura) e 9 gramáticas de explicativos (Vox, Kurzgesagt, Whiteboard, finanças) — **use os estilos e gramáticas dele renderizando dentro do nosso motor HyperFrames**.
+- **`reanimate`:** clona uma animação específica de referência (vídeo, GIF ou site) quadro a quadro em código (GSAP/CSS/WebGL) comparando original vs. cópia — complemento micro do `rea-video`.
+- **`manim-inserts` (Manim Community na `.venv`):** gera cenas matemáticas, fórmulas, gráficos, vetores e algoritmos estilo 3Blue1Brown em 1080p 60fps para compor dentro do HyperFrames.
 - **`antialgorithm`:** direção criativa anti-clichê para ganchos, metáforas visuais, composições e layouts de motion (evita repetir o visual padrão de IA entre vídeos).
 - **`reference-library`:** estuda vídeos colocados em `references/inbox/` (ou baixados por URL) e consolida técnicas aprovadas em `references/motion-playbook.md`.
 - **`animate` / `choreograph` (quando instaladas no ambiente):** coreografia de elementos em grupo, stagger, timing e sensação física de movimento no HyperFrames.
@@ -139,14 +144,17 @@ Use estas integrações nos bastidores sempre que o projeto envolver criação d
 1. **Narração por IA (`scripts/narrate.py`):**
    - Antes de gerar narração com Gemini Flash TTS (`gemini-3.8-flash-tts`, `--engine gemini`, padrão), verifique se `GEMINI_API_KEY` está preenchida no `.env` na raiz.
    - Se o script retornar `[ACTION_REQUIRED]` (chave vazia/ausente), **peça ao usuário em português simples** para colar sua chave gratuita do Google AI Studio (`https://aistudio.google.com/`) no arquivo `.env` — ou ofereça gerar imediatamente com o fallback gratuito sem chave (`--engine edge`, vozes neurais PT-BR como `pt-BR-AntonioNeural` / `pt-BR-FranciscaNeural`, com `--srt` opcional) ou usar gravação humana em `projects/<nome>/raw/`.
-2. **Motion Graphics 60fps (PromptMotion + HyperFrames + Antialgorithm + Playbook):**
+2. **Motion Graphics 60fps (HyperFrames + Motionmaxxing + PromptMotion + Manim + Playbook):**
    - Consulte `references/motion-playbook.md` para reaproveitar o repertório visual já aprovado pelo criador e use `.agents/skills/antialgorithm/SKILL.md` (`moves.py` / `seed.py` via `<PY>`) para variar a direção criativa a cada vídeo sem cair em clichês.
-   - Combine as regras das skills `motion-designer`, `kinetic-typography`, `launch-film`, `session-story` e `interactive-explainer` em `.agents/skills/` (e `animate`/`choreograph` quando disponíveis): animações puras `f(t)` a 60fps com física de mola analítica (*springs*), sem *frame-delta*, fontes com `@font-face` ou `system-ui`/`ui-monospace, monospace` e `data-layout-allow-overflow` em fundos decorativos.
-3. **Efeitos Sonoros Reais (`scripts/fetch_sfx.py` + `real-sfx` + Earshot MCP):**
+   - Para elevar a qualidade de movimento e acabamento no HyperFrames/GSAP, combine **`motionmaxxing`** (curvas medidas e gates de qualidade), **`LottieFiles/motion-design-skill`** (7 princípios anti-robô), **`huashu-art-motion`** (quando o vídeo pedir estilo artístico ou gramática de explicativo Vox/Kurzgesagt — sempre renderizando no HyperFrames) e as 5 skills do **PromptMotion** (`motion-designer`, `kinetic-typography`, `launch-film`, `session-story`, `interactive-explainer`), sempre com animações puras `f(t)` a 60fps, sem *frame-delta*, fontes com `@font-face` ou `system-ui`/`ui-monospace, monospace` e `data-layout-allow-overflow` em fundos decorativos.
+   - Quando o vídeo envolver **fórmulas, gráficos, vetores, matrizes ou provas matemáticas/algorítmicas**, use a skill **`manim-inserts`** (`.venv\Scripts\manim.exe`) para renderizar clipes 1080p 60fps em `projects/<nome>/assets/` e compor na timeline do HyperFrames.
+3. **Sincronia na Batida da Música (`scripts/detect_beats.py` — `librosa`):**
+   - Quando houver música de fundo em `projects/<nome>/assets/`, rode `.\.venv\Scripts\python.exe scripts/detect_beats.py <trilha> -o projects/<nome>/work/beats.json --fps 60` para obter BPM, batidas (`beats_s` / `beat_frames`), compassos (`downbeats_s`) e picos fortes (`strong_onsets_s`), alinhando cortes, zooms, transições e entradas de texto diretamente no beat.
+4. **Efeitos Sonoros Reais (`scripts/fetch_sfx.py` + `real-sfx` + Earshot MCP):**
    - Use a biblioteca CC0 local em `sfx/` (expanda sob demanda com `.\.venv\Scripts\python.exe scripts/fetch_sfx.py --query "<termo>" --limit 3` e reindexe com `build_index.py`).
    - Extraia os tempos exatos da composição com `.agents/skills/real-sfx/scripts/from_hyperframes.py` e mixe no vídeo final em `-14 LUFS` com `mix.py`.
    - Para efeitos sob medida (cliques, impactos leves, foley), use o servidor MCP **`earshot`** (`make`), respeitando estritamente os temas válidos (`soft`, `glass`, `wood`, `felt`, `tine`, `metal`, `electric`, `digital`, `retro`).
-4. **Download de Referências e Trechos (`yt-dlp` local na `.venv`):**
+5. **Download de Referências e Trechos (`yt-dlp` local na `.venv`):**
    - Para baixar um vídeo do YouTube como referência de estilo/ritmo em `references/` ou `projects/<nome>/references/`, use:
      `.\.venv\Scripts\yt-dlp.exe -f "bv*[ext=mp4]+ba[ext=m4a]/b[ext=mp4]" --merge-output-format mp4 -o "projects/<nome>/references/%(title)s.%(ext)s" "<URL>"`
    - Para baixar apenas um trecho específico para `projects/<nome>/raw/` quando necessário, use `--download-sections "*MM:SS-MM:SS"`.

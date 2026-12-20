@@ -108,5 +108,20 @@ A skill `real-sfx` lê diretamente os timestamps da sua composição HyperFrames
 
 ---
 
+## Parte 3 — Sincronia na Batida da Música (`librosa` + `scripts/detect_beats.py`)
+
+Quando o vídeo tiver trilha sonora em `projects/<nome>/assets/trilha.mp3` (ou `.wav`), o FrameCraft detecta automaticamente o **BPM**, os timestamps exatos de **cada batida (`beats_s` / `beat_frames`)**, os **compassos (`downbeats_s`)** e os **picos fortes (`strong_onsets_s`)** para travar cortes, zooms e entradas de texto no ritmo exato da música:
+
+```powershell
+.\.venv\Scripts\python.exe scripts/detect_beats.py `
+  projects/meu-video/assets/trilha.mp3 `
+  -o projects/meu-video/work/beats.json `
+  --fps 60
+```
+
+No chat do Antigravity, basta dizer: *"Detecta as batidas da música em `assets/trilha.mp3` e sincroniza as transições e entradas de texto no beat."*
+
+---
+
 ## Roadmap de Áudio (Melhoria Futura)
 - **Kokoro-82M (TTS 100% offline):** planejado para uma futura atualização do `scripts/narrate.py` (`--engine kokoro`), permitindo sintetizar vozes localmente sem acesso à internet. Atualmente não é instalado pelo `setup.ps1` para manter o ambiente leve.

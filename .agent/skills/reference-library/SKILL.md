@@ -27,7 +27,7 @@ Esta skill transforma vídeos de referência soltos em **memória criativa cumul
 - **Regra de direitos autorais:** vídeos em `references/inbox/` servem exclusivamente para análise de técnica, ritmo, motion e som. Nunca copie textos, marcas ou trechos protegidos.
 
 ### 2. Estudar o vídeo (Engenharia Reversa de Motion e Edição)
-Para cada vídeo pendente, use as skills `watch` e `rea-video` nos bastidores para extrair:
+Para cada vídeo pendente, use as skills `watch` e `rea-video` nos bastidores (e **`reanimate`** quando o usuário pedir para **clonar uma animação ou movimento específico quadro a quadro** em código GSAP/CSS/WebGL) para extrair:
 1. **Gancho (0–3s):** o que captura atenção imediatamente (movimento, contraste, pergunta visual, corte).
 2. **Ritmo e Cortes:** duração média dos planos, cadência, pausas dramáticas.
 3. **Física de Motion e Coreografia:** sensação das curvas/springs (seco, elástico, pesado, fluido), stagger entre elementos, antecipação e transições (match cut, morph, wipe, zoom).

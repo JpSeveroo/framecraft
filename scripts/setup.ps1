@@ -81,6 +81,8 @@ uv pip install --python $VenvPython `
     google-genai `
     edge-tts `
     yt-dlp `
+    librosa `
+    manim `
     "earshot[mcp] @ git+https://github.com/Leonxlnx/earshot"
 if ($LASTEXITCODE -ne 0) { throw "Falha ao instalar pacotes Python na .venv via uv pip." }
 
@@ -123,6 +125,10 @@ if (Test-Path (Join-Path $RepoRoot "skills-lock.json")) {
         Write-Host "  [AVISO] 'npx skills install' retornou aviso; tentando fallback via 'npx skills add'..." -ForegroundColor Yellow
         $FallbackRepos = @(
             "mankidev/antialgorithm",
+            "Tejashmakwana/motionmaxxing",
+            "NiazMorshed2007/reanimate",
+            "alchaincyf/huashu-art-motion",
+            "LottieFiles/motion-design-skill",
             "bradautomates/claude-video",
             "AustinZ21/cinematic-skills",
             "JuneYaooo/rea-video",
@@ -134,9 +140,17 @@ if (Test-Path (Join-Path $RepoRoot "skills-lock.json")) {
             npx --yes skills add $repo -y
         }
     }
-    if (-not (Test-Path (Join-Path $SkillsDir "antialgorithm"))) {
-        Write-Host "  -> Instalando skill criativa anti-clichê (mankidev/antialgorithm)..." -ForegroundColor DarkGray
-        npx --yes skills add mankidev/antialgorithm -y
+    $RequiredSkills = @(
+        @{ Folder = "antialgorithm";     Repo = "mankidev/antialgorithm" },
+        @{ Folder = "motionmaxxing";     Repo = "Tejashmakwana/motionmaxxing" },
+        @{ Folder = "reanimate";         Repo = "NiazMorshed2007/reanimate" },
+        @{ Folder = "huashu-art-motion"; Repo = "alchaincyf/huashu-art-motion" }
+    )
+    foreach ($item in $RequiredSkills) {
+        if (-not (Test-Path (Join-Path $SkillsDir $item.Folder))) {
+            Write-Host "  -> Instalando skill complementar ($($item.Repo))..." -ForegroundColor DarkGray
+            npx --yes skills add $item.Repo -y
+        }
     }
     if (-not ((Test-Path (Join-Path $SkillsDir "shot-director")) -and (Test-Path (Join-Path $SkillsDir "still-to-film")))) {
         Write-Host "  -> Instalando skills cinematográficas complementares (AustinZ21/cinematic-skills)..." -ForegroundColor DarkGray
@@ -146,6 +160,10 @@ if (Test-Path (Join-Path $RepoRoot "skills-lock.json")) {
     Write-Host "  -> Instalando skills base via npx skills add..." -ForegroundColor DarkGray
     foreach ($repo in @(
         "mankidev/antialgorithm",
+        "Tejashmakwana/motionmaxxing",
+        "NiazMorshed2007/reanimate",
+        "alchaincyf/huashu-art-motion",
+        "LottieFiles/motion-design-skill",
         "bradautomates/claude-video",
         "AustinZ21/cinematic-skills",
         "JuneYaooo/rea-video",
@@ -154,6 +172,23 @@ if (Test-Path (Join-Path $RepoRoot "skills-lock.json")) {
         "matt-j-penny/rough-cut"
     )) {
         npx --yes skills add $repo -y
+    }
+}
+
+# 4a2. Skill motion-design (LottieFiles/motion-design-skill) via git clone se ainda não presente
+$MotionDesignDest = Join-Path $SkillsDir "motion-design"
+if (-not (Test-Path (Join-Path $MotionDesignDest "SKILL.md"))) {
+    Write-Host "  -> Instalando skill motion-design (LottieFiles/motion-design-skill)..." -ForegroundColor DarkGray
+    $TmpLottie = Join-Path $env:TEMP ("lottie-skill-" + [guid]::NewGuid().ToString("N").Substring(0, 8))
+    try {
+        git clone --depth 1 https://github.com/LottieFiles/motion-design-skill.git $TmpLottie
+        if ($LASTEXITCODE -eq 0 -and (Test-Path (Join-Path $TmpLottie "skills\motion-design"))) {
+            if (Test-Path $MotionDesignDest) { Remove-Item -Recurse -Force $MotionDesignDest }
+            Copy-Item -Recurse -Force (Join-Path $TmpLottie "skills\motion-design") $MotionDesignDest
+            Write-Host "     [OK] motion-design instalada em .agents/skills/motion-design/" -ForegroundColor Green
+        }
+    } finally {
+        if (Test-Path $TmpLottie) { Remove-Item -Recurse -Force $TmpLottie }
     }
 }
 
