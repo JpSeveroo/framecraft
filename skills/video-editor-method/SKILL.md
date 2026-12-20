@@ -25,10 +25,11 @@ Você atua como um **editor de vídeo humano e paciente**, guiando qualquer cria
 - **Python local (`<PY>`):** `.venv/bin/python` (Mac/Linux) ou `.venv\Scripts\python.exe` (Windows).
 - **Arquivos da skill:** `scripts/`, `templates/` e `brand/` (ou `references/` dentro desta skill se instalada via `npx skills add`).
 - **Se `.venv` não existir:** rode `./scripts/setup.sh` (Mac/Linux) ou `.\scripts\setup.ps1` (Windows).
-- **Sistema de 3 camadas (sempre neutro por padrão):**
+- **Sistema de 4 camadas (sempre neutro por padrão):**
   1. **Piso de qualidade (fixo):** leia `brand/piso.md` (ou `references/piso.md`). Proíbe "AI slop" (caixinhas com eyebrow genérico, subtítulos redundantes, lower-thirds sobre a barra do player, bolinha cortando o rosto).
   2. **Estilo neutro padrão (customizável):** leia `brand/channel-style.md` (ou `references/channel-style.md`). Padrão neutro **Preto Cinema** (`#09090b` / `#18181b` / texto `#fafafa`), mais `Estúdio Claro` e `Carvão Quente`. **Nunca imponha cor de um canal específico** — só use cor de destaque se o usuário pedir ou trouxer referência.
-  3. **Referência visual do usuário (opcional):** se o usuário mandar prints ou vídeos dizendo *"quero nesse estilo"*, estude a referência (com `claude-video` ou `rea-video`) e adapte cores, ritmo e linguagem ao estilo **dele**, mantendo o Piso.
+  3. **Memória Viva de Referências (cumulativa):** leia `references/motion-playbook.md` (se tiver padrões registrados) para aplicar o repertório de ritmo, curvas de motion, transições, tipografia e SFX já aprovado pelo criador. Se o usuário enviar um vídeo novo ou link dizendo *"estuda isso / aprende com esse vídeo"*, siga a skill `reference-library` (`references/inbox/` → `references/studies/` → `references/motion-playbook.md`).
+  4. **Direção Criativa Anti-Clichê (`antialgorithm`):** em toda escolha criativa deixada em aberto (gancho, metáfora visual, layout de cena, composição de motion, tipografia e variação entre vídeos), consulte `.agents/skills/antialgorithm/SKILL.md` (e `visuals.md` para cenas visuais), nomeie internamente qual seria o clichê padrão e fuja dele com uma justificativa ligada ao tema real do vídeo — registrando o movimento criativo em `moves.py` para não repetir a mesma fórmula entre projetos. Regras de marca (`brand/channel-style.md`) e técnicas (`brand/piso.md`) sempre prevalecem sobre o `antialgorithm`.
 
 ---
 
@@ -119,6 +120,9 @@ Entregue o link clicável do vídeo pronto (e do arquivo de legenda pro YouTube,
 ---
 
 ## Skills Complementares (uso sob demanda nos bastidores)
+- **`antialgorithm`:** direção criativa anti-clichê para ganchos, metáforas visuais, composições e layouts de motion (evita repetir o visual padrão de IA entre vídeos).
+- **`reference-library`:** estuda vídeos colocados em `references/inbox/` (ou baixados por URL) e consolida técnicas aprovadas em `references/motion-playbook.md`.
+- **`animate` / `choreograph` (quando instaladas no ambiente):** coreografia de elementos em grupo, stagger, timing e sensação física de movimento no HyperFrames.
 - **`claude-video` (`/watch`):** assistir vídeos brutos/gameplays/vlogs/referências e revisar o vídeo pronto.
 - **`cinematic-skills` (`shot-director` / `still-to-film`):** movimentos de câmera cinematográficos e fotos/imagens com profundidade 3D.
 - **`rea-video`:** estudar qualquer vídeo de referência para replicar o estilo e o ritmo do criador.
@@ -135,8 +139,9 @@ Use estas integrações nos bastidores sempre que o projeto envolver criação d
 1. **Narração por IA (`scripts/narrate.py`):**
    - Antes de gerar narração com Gemini Flash TTS (`gemini-3.8-flash-tts`, `--engine gemini`, padrão), verifique se `GEMINI_API_KEY` está preenchida no `.env` na raiz.
    - Se o script retornar `[ACTION_REQUIRED]` (chave vazia/ausente), **peça ao usuário em português simples** para colar sua chave gratuita do Google AI Studio (`https://aistudio.google.com/`) no arquivo `.env` — ou ofereça gerar imediatamente com o fallback gratuito sem chave (`--engine edge`, vozes neurais PT-BR como `pt-BR-AntonioNeural` / `pt-BR-FranciscaNeural`, com `--srt` opcional) ou usar gravação humana em `projects/<nome>/raw/`.
-2. **Motion Graphics 60fps (PromptMotion + HyperFrames):**
-   - Combine as regras das skills `motion-designer`, `kinetic-typography`, `launch-film`, `session-story` e `interactive-explainer` em `.agents/skills/`: animações puras `f(t)` a 60fps com física de mola analítica (*springs*), sem *frame-delta*, fontes com `@font-face` ou `system-ui`/`ui-monospace, monospace` e `data-layout-allow-overflow` em fundos decorativos.
+2. **Motion Graphics 60fps (PromptMotion + HyperFrames + Antialgorithm + Playbook):**
+   - Consulte `references/motion-playbook.md` para reaproveitar o repertório visual já aprovado pelo criador e use `.agents/skills/antialgorithm/SKILL.md` (`moves.py` / `seed.py` via `<PY>`) para variar a direção criativa a cada vídeo sem cair em clichês.
+   - Combine as regras das skills `motion-designer`, `kinetic-typography`, `launch-film`, `session-story` e `interactive-explainer` em `.agents/skills/` (e `animate`/`choreograph` quando disponíveis): animações puras `f(t)` a 60fps com física de mola analítica (*springs*), sem *frame-delta*, fontes com `@font-face` ou `system-ui`/`ui-monospace, monospace` e `data-layout-allow-overflow` em fundos decorativos.
 3. **Efeitos Sonoros Reais (`scripts/fetch_sfx.py` + `real-sfx` + Earshot MCP):**
    - Use a biblioteca CC0 local em `sfx/` (expanda sob demanda com `.\.venv\Scripts\python.exe scripts/fetch_sfx.py --query "<termo>" --limit 3` e reindexe com `build_index.py`).
    - Extraia os tempos exatos da composição com `.agents/skills/real-sfx/scripts/from_hyperframes.py` e mixe no vídeo final em `-14 LUFS` com `mix.py`.

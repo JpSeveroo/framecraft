@@ -19,10 +19,13 @@ projects/*
 !projects/.gitkeep
 !projects/_template/
 !projects/_template/**
-references/*
-!references/.gitkeep
+# Biblioteca Viva de Referências: versiona guias, fichas (.md) e motion-playbook.md; ignora mídias e cache
+references/inbox/*
+!references/inbox/.gitkeep
+references/.cache/
 *.mp4
 *.mov
 *.mkv
+*.webm
 *.wav
 *.mp3

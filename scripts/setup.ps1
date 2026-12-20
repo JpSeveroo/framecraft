@@ -1,4 +1,4 @@
-# setup.ps1 — Instalador Reprodutível Windows (PowerShell 5.1+)
+﻿# setup.ps1 — Instalador Reprodutível Windows (PowerShell 5.1+)
 # FrameCraft — Estúdio de Produção e Edição de Vídeos no Google Antigravity
 #
 # Uso:
@@ -122,6 +122,7 @@ if (Test-Path (Join-Path $RepoRoot "skills-lock.json")) {
     if ($LASTEXITCODE -ne 0) {
         Write-Host "  [AVISO] 'npx skills install' retornou aviso; tentando fallback via 'npx skills add'..." -ForegroundColor Yellow
         $FallbackRepos = @(
+            "mankidev/antialgorithm",
             "bradautomates/claude-video",
             "AustinZ21/cinematic-skills",
             "JuneYaooo/rea-video",
@@ -133,6 +134,10 @@ if (Test-Path (Join-Path $RepoRoot "skills-lock.json")) {
             npx --yes skills add $repo -y
         }
     }
+    if (-not (Test-Path (Join-Path $SkillsDir "antialgorithm"))) {
+        Write-Host "  -> Instalando skill criativa anti-clichê (mankidev/antialgorithm)..." -ForegroundColor DarkGray
+        npx --yes skills add mankidev/antialgorithm -y
+    }
     if (-not ((Test-Path (Join-Path $SkillsDir "shot-director")) -and (Test-Path (Join-Path $SkillsDir "still-to-film")))) {
         Write-Host "  -> Instalando skills cinematográficas complementares (AustinZ21/cinematic-skills)..." -ForegroundColor DarkGray
         npx --yes skills add AustinZ21/cinematic-skills -y
@@ -140,6 +145,7 @@ if (Test-Path (Join-Path $RepoRoot "skills-lock.json")) {
 } else {
     Write-Host "  -> Instalando skills base via npx skills add..." -ForegroundColor DarkGray
     foreach ($repo in @(
+        "mankidev/antialgorithm",
         "bradautomates/claude-video",
         "AustinZ21/cinematic-skills",
         "JuneYaooo/rea-video",

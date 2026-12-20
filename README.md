@@ -66,7 +66,7 @@ flowchart LR
 
 | Camada | Ferramentas & Skills | Papel no fluxo |
 | :--- | :--- | :--- |
-| **🧠 Orquestração & Edição** | **Google Antigravity** · `.agent/skills/video-editor-method` · `rough-cut` · `storyboard` · `rea-video` · `watch` · **`yt-dlp`** | Conduz o vídeo em português no chat, baixa referências (`.venv\Scripts\yt-dlp.exe`), decupa gravações, analisa estilo/ritmo e coordena todas as etapas. |
+| **🧠 Orquestração & Edição** | **Google Antigravity** · `.agent/skills/video-editor-method` · `reference-library` · `antialgorithm` · `rough-cut` · `storyboard` · `rea-video` · `watch` · **`yt-dlp`** | Conduz o vídeo em português no chat, evita clichês criativos (`antialgorithm`), acumula repertório de referências (`motion-playbook.md`), decupa gravações e coordena todas as etapas. |
 | **🎞️ Motion Graphics 60fps** | **HyperFrames** (`npx hyperframes`) · **PromptMotion** (`motion-designer`, `kinetic-typography`, `launch-film`, `session-story`, `interactive-explainer`) · `threejs-*` · `shot-director` / `still-to-film` | Renderiza composições 1080p (`16:9` ou `9:16`) a 60fps determinísticos com física de mola analítica (*springs*), contraste WCAG AA e prévia interativa. |
 | **✂️ Transcrição & Cortes** | **FFmpeg / FFprobe** · **`faster-whisper`** (local na `.venv`) · `scripts/transcribe.py`, `audit_cuts.py`, `apply_cuts.py`, `reframe.py`, `check_parado.py` | Transcreve fala em PT-BR palavra por palavra, remove silêncios/gaguejos e aplica cortes exatos sincronizados. |
 | **🎙️ Narração por IA** | **`scripts/narrate.py`** — **Gemini Flash TTS (`gemini-3.8-flash-tts`)** (padrão via chave gratuita `.env`) + **fallback `edge-tts`** (sem API key, PT-BR + `.srt`) | Gera narrações expressivas em português brasileiro ou trabalha diretamente com voz humana real em `raw/`. |
@@ -95,12 +95,24 @@ cd framecraft
 
 ---
 
-## 📥 Baixando Referências com `yt-dlp`
+## 📥 Biblioteca Viva de Referências (`references/` + `yt-dlp`)
 
-O `yt-dlp` já vem instalado localmente na `.venv` via `setup.ps1`:
+Você pode acumular vídeos de referência para o FrameCraft **ir aprendendo** seu estilo de motion, ritmo e edição ao longo do tempo:
+
+1. **Adicione vídeos:** arraste `.mp4`/`.mov`/`.webm` para `references/inbox/` ou baixe direto por URL com o helper local:
+   ```powershell
+   # Baixar referência direto para a Biblioteca Viva (references/inbox/):
+   .\.venv\Scripts\python.exe scripts/ref_library.py fetch "<URL_DO_VIDEO>" --name estilo-exemplo
+
+   # Conferir quais vídeos ainda não foram estudados:
+   .\.venv\Scripts\python.exe scripts/ref_library.py status
+   ```
+2. **Peça no chat para estudar:** diga *"estuda os vídeos novos em `references/inbox/` e atualiza meu `motion-playbook.md`"*. O agente gera a ficha técnica em `references/studies/<nome>.md` e incorpora os padrões aprovados em [`references/motion-playbook.md`](references/motion-playbook.md), que passa a ser consultado automaticamente nos próximos vídeos.
+
+Para baixar uma referência pontual apenas para um projeto (ou um trecho específico para `raw/`):
 
 ```powershell
-# Baixar vídeo do YouTube como referência de estilo/ritmo (salvo em references/ ou projects/<nome>/references/):
+# Referência pontual em um projeto específico:
 .\.venv\Scripts\yt-dlp.exe -f "bv*[ext=mp4]+ba[ext=m4a]/b[ext=mp4]" --merge-output-format mp4 -o "projects/<nome>/references/%(title)s.%(ext)s" "<URL_DO_YOUTUBE>"
 
 # Baixar apenas um trecho específico para raw/ quando necessário (ex.: de 00:30 até 01:05):
@@ -108,7 +120,7 @@ O `yt-dlp` já vem instalado localmente na `.venv` via `setup.ps1`:
 ```
 
 > [!WARNING]
-> **Direitos autorais:** vídeos baixados em `references/` (ou `projects/<nome>/references/`) servem exclusivamente para **análise de estilo, ritmo e edição** pelas skills `watch` e `rea-video` (e ficam fora do Git via `.gitignore`). Qualquer trecho reutilizado em vídeos públicos deve possuir **licença compatível** (ex.: Creative Commons) ou **autorização expressa** do autor.
+> **Direitos autorais:** vídeos baixados em `references/` (ou `projects/<nome>/references/`) servem exclusivamente para **análise de estilo, ritmo e edição** pelas skills `watch`, `rea-video` e `reference-library` (os arquivos de vídeo ficam fora do Git via `.gitignore`, enquanto as fichas `.md` e o `motion-playbook.md` ficam versionados). Qualquer trecho reutilizado em vídeos públicos deve possuir **licença compatível** (ex.: Creative Commons) ou **autorização expressa** do autor.
 
 ---
 
@@ -135,17 +147,25 @@ framecraft/
 │   ├── 02-video-do-zero.md                # Cenário A: criar vídeo 100% do zero
 │   ├── 03-editar-gravacao.md              # Cenário B: editar gravação própria (câmera/tela)
 │   ├── 04-narracao-e-sfx.md               # Narração (Gemini TTS / edge-tts / voz real) + SFX + Earshot
-│   └── 05-prompts-prontos.md              # Prompts prontos copiar-e-colar para o chat do Antigravity
+│   ├── 05-prompts-prontos.md              # Prompts prontos copiar-e-colar para o chat do Antigravity
+│   └── 06-referencias-e-criatividade.md   # Biblioteca Viva de Referências, análise por IA e antialgorithm
 │
-├── references/                            # Referências globais baixadas/salvas (ignorado no Git, exceto .gitkeep)
+├── references/                            # Biblioteca Viva de Referências (guias, fichas e playbook versionados; vídeos ignorados)
+│   ├── README.md                          # Como alimentar e estudar referências
+│   ├── motion-playbook.md                 # Memória viva de padrões de motion, ritmo e SFX aprovados
+│   ├── inbox/                             # Solte aqui seus vídeos de referência (.mp4/.mov/.webm)
+│   └── studies/                           # Fichas técnicas (.md) extraídas de cada vídeo estudado
 ├── templates/                             # Templates base HyperFrames (16:9 e 9:16)
-├── scripts/                               # Utilitários locais (setup, narração, SFX, cortes, legendas)
+├── scripts/                               # Utilitários locais (setup, narração, SFX, referências, cortes, legendas)
 │   ├── setup.ps1                          # Instalador reprodutível em 1 comando no Windows
+│   ├── ref_library.py                     # Gerencia references/inbox/ (status e download via yt-dlp)
 │   ├── narrate.py                         # Gemini Flash TTS (gemini-3.8-flash-tts) + fallback edge-tts (+ .srt)
 │   ├── fetch_sfx.py                       # Download CC0 (Openverse Freesound + Kenney.nl)
 │   └── transcribe.py / audit_cuts.py / apply_cuts.py / reframe.py / inject_captions.py / check_parado.py
 │
-├── .agent/skills/video-editor-method/     # Skill principal do método (versionada no Git)
+├── .agent/skills/                         # Skills nativas do estúdio (versionadas no Git)
+│   ├── video-editor-method/               # Skill principal do método de edição e motion
+│   └── reference-library/                 # Skill da Biblioteca Viva de Referências (estudo + playbook)
 ├── .agents/skills/                        # Skills externas instaladas pelo setup.ps1 (ignorado no Git)
 ├── sfx/                                   # Biblioteca local de SFX CC0 + catalog.json (ignorado no Git)
 ├── .venv/                                 # Ambiente Python gerenciado via uv (ignorado no Git)
@@ -172,6 +192,7 @@ framecraft/
 | 🎥 | **[03 — Editar Gravação Própria (Cenário B)](docs/03-editar-gravacao.md)** | Quando você **já gravou câmera, tela ou cobertura** e quer decupagem automática, legendas, zooms, motions e áudio mixado. |
 | 🎙️ | **[04 — Narração e Efeitos Sonoros](docs/04-narracao-e-sfx.md)** | Como configurar Gemini Flash TTS (`gemini-3.8-flash-tts`), usar `edge-tts`, voz humana real, expandir `sfx/`, usar Earshot MCP e `real-sfx`. |
 | 💬 | **[05 — Biblioteca de Prompts Prontos](docs/05-prompts-prontos.md)** | Prompts prontos copiar-e-colar para mandar direto no chat do Google Antigravity. |
+| 🧠 | **[06 — Referências, Análise por IA e Criatividade](docs/06-referencias-e-criatividade.md)** | Como pedir para a IA estudar vídeos em `references/inbox/`, evoluir o `motion-playbook.md` e usar o `antialgorithm`. |
 
 ---
 
@@ -194,6 +215,7 @@ O FrameCraft combina e adapta ferramentas abertas da comunidade — respeite a l
 | Projeto | Licença | Papel |
 | :--- | :---: | :--- |
 | **[guilhermelaz/antigravity-video-editor](https://github.com/guilhermelaz/antigravity-video-editor)** | MIT | Base do método guiado de edição local no Antigravity e scripts de corte/transcrição. |
+| **[mankidev/antialgorithm](https://github.com/mankidev/antialgorithm)** | MIT | Skill de direção criativa anti-clichê que evita soluções genéricas e registra variação entre projetos. |
 | **[HyperFrames](https://hyperframes.studio/)** | Open-Source | Motor de composição, prévia interativa, auditoria WCAG/layout e renderização 60fps. |
 | **[PromptMotion](https://promptmotion.io/skills)** | CC0 / MIT / CC-BY | Skills de motion graphics 60fps (`motion-designer`, `kinetic-typography`, `launch-film`, `session-story`, `interactive-explainer`). |
 | **[Clipwing / real-sfx](https://github.com/Clipwing/skills)** | MIT / CC0 | Extração de momentos do HyperFrames e mixagem frame-exact em `-14 LUFS` (+ `uisfx` CC0). |

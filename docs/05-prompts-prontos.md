@@ -102,4 +102,34 @@ Passo a passo:
 3. Só avance para a narração, animação 60fps no HyperFrames e mixagem com real-sfx + Earshot MCP depois que eu aprovar o plano.
 ```
 
-> **Direitos autorais:** vídeos baixados em `references/` servem apenas para análise de estilo/ritmo pelas skills `watch` e `rea-video`. Qualquer trecho reutilizado em vídeos públicos deve ter licença compatível (ex.: Creative Commons) ou autorização.
+> **Direitos autorais:** vídeos baixados em `references/` servem apenas para análise de estilo/ritmo pelas skills `watch`, `rea-video` e `reference-library`. Qualquer trecho reutilizado em vídeos públicos deve ter licença compatível (ex.: Creative Commons) ou autorização.
+
+---
+
+## (f) Alimentar a Biblioteca Viva de Referências (ensinar seu estilo ao FrameCraft)
+
+Use este prompt sempre que encontrar um vídeo com motion, edição ou ritmo que você quer que o FrameCraft **aprenda e leve para os próximos projetos** *(guia detalhado em [06 — Referências, Análise por IA e Criatividade](06-referencias-e-criatividade.md))*:
+
+```text
+Quero alimentar minha Biblioteca Viva de Referências com [escolha: "os vídeos novos que coloquei em references/inbox/" OU "este link: [URL_DO_VIDEO]"].
+
+O que mais gostei nessa referência: [ex.: "transições rápidas sem exagero, tipografia gigante com ritmo de batida e entradas com física firme"].
+
+Passo a passo:
+1. Se eu mandei um link, baixe primeiro para references/inbox/ usando scripts/ref_library.py fetch.
+2. Estude o vídeo (usando watch + rea-video) e salve a ficha técnica estruturada em references/studies/<slug>.md.
+3. Me mostre um resumo curto em português do que esse vídeo faz bem (gancho, curvas de motion, transições, tipografia, câmera e SFX) e sugira o que vale incorporar no references/motion-playbook.md para os próximos vídeos.
+```
+
+---
+
+## (g) Criar um vídeo com direção criativa fora do óbvio (`antialgorithm` + `motion-playbook.md`)
+
+```text
+Vamos criar um vídeo [9:16 ou 16:9, duração aproximada] na pasta projects/[nome-do-projeto]/ sobre [seu tema].
+
+Quero um visual realmente autoral — nada de card genérico de IA.
+1. Consulte meu references/motion-playbook.md (para aproveitar as técnicas que já aprovamos) e use a skill antialgorithm para propor um conceito visual e de motion fora do padrão, explicando em 1 frase por que essa direção faz sentido para o tema.
+2. Mantenha a identidade de brand/channel-style.md e o piso técnico de brand/piso.md (60fps determinístico, contraste WCAG AA, máximo 2s parado).
+3. Me mostre primeiro o conceito, roteiro e storyboard cena a cena antes de animar no HyperFrames.
+```

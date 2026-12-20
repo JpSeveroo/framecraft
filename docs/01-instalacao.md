@@ -47,7 +47,7 @@ O script faz tudo automaticamente em 6 etapas:
 2. Cria o ambiente virtual `.venv` (Python 3.12 via `uv`) e instala `faster-whisper`, `numpy`, `onnxruntime`, `google-genai`, `edge-tts`, `yt-dlp` e o **Earshot MCP** direto do GitHub (`Leonxlnx/earshot` — nunca do PyPI).
 3. Cria o arquivo `.env` local a partir do `.env.example` (se ainda não existir).
 4. Instala todas as **Agent Skills** externas em `.agents/skills/`:
-   - Skills base do `skills-lock.json` (`watch`, `rea-video`, `rough-cut`, `storyboard`, `shot-director`, `still-to-film`, `threejs-*`);
+   - Skills base do `skills-lock.json` (`antialgorithm`, `watch`, `rea-video`, `rough-cut`, `storyboard`, `shot-director`, `still-to-film`, `threejs-*`);
    - As 5 skills do **PromptMotion** (`motion-designer`, `kinetic-typography`, `session-story`, `launch-film`, `interactive-explainer`);
    - Pasta completa da **`real-sfx`** (com scripts e 936 sons `uisfx` CC0);
    - Skills **`earshot`** e **`real-sound`**.
