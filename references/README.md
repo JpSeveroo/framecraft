@@ -1,53 +1,48 @@
-# 📚 Biblioteca Viva de Referências — FrameCraft
+# 📚 Biblioteca Viva de Referências (Palácio Mental) — FrameCraft
 
-Esta pasta é o **repertório de estilo e motion** do seu estúdio. Em vez de só assistir a um vídeo de referência uma vez e esquecer, aqui o **FrameCraft** estuda cada vídeo que você gostar e acumula o aprendizado para os próximos projetos.
-
----
-
-## Como funciona (3 passos)
+Esta pasta é o **repertório de estilo e motion** do seu estúdio. A regra é simples: **1 pasta por estilo**, sem burocracia.
 
 ```text
 references/
-├── inbox/                 ← 1. Solte aqui seus vídeos (.mp4/.mov/.webm) ou baixe com yt-dlp
-├── studies/               ← 2. Fichas técnicas geradas pelo estudo (watch + rea-video)
-│   └── _template-estudo.md
-└── motion-playbook.md     ← 3. Memória permanente de padrões aprovados (lida antes de cada vídeo)
+├── motion-playbook.md         ← Regras gerais (valem para qualquer vídeo)
+├── musicas/                   ← Exemplo de estilo: vídeos .mp4 + playbook.md aprendidos juntos
+│   ├── *.mp4                  (ignorados no Git)
+│   └── playbook.md            (conhecimento consolidado deste estilo, salvo no Git)
+└── <outro-estilo>/            ← Crie quantas pastas de estilo quiser (ex.: explicativos/, anuncios/)
 ```
-
-### 1. Adicione vídeos que você curte
-- **Arquivo local:** arraste qualquer `.mp4`, `.mov` ou `.webm` para `references/inbox/`.
-- **Link do YouTube / Instagram / TikTok:** mande o link no chat do Antigravity e diga *"baixa e estuda essa referência"*, ou rode:
-  ```powershell
-  .\.venv\Scripts\python.exe scripts/ref_library.py fetch "<URL>" --name nome-da-referencia
-  ```
-  > **Se algum link for barrado (ex.: Instagram pedindo login):** o download falha de forma isolada sem quebrar nada — o agente te avisa qual vídeo não pôde ser baixado e registra o link em `references/inbox/_pendentes_manual.md` (fora do Git) para você salvar o `.mp4` manualmente em `references/inbox/` quando quiser.
-
-### 2. Peça no chat para estudar
-Mande no chat do Google Antigravity:
-> *"Estuda os vídeos novos que coloquei em `references/inbox/` e me mostra o que podemos aprender de motion, ritmo e edição."*
-
-O agente vai:
-1. Analisar o vídeo (ritmo de cortes, gancho inicial, física de movimento, transições, tipografia, câmera e SFX) usando `watch` + `rea-video`.
-2. Salvar a ficha técnica em `references/studies/<nome>.md`.
-3. Mostrar em linguagem simples o que encontrou e perguntar o que você quer **incorporar ao repertório fixo**.
-
-### 3. Repertório acumulado (`motion-playbook.md`)
-Tudo o que você aprovar entra em [`motion-playbook.md`](motion-playbook.md), organizado por categoria (Ganchos, Física & Motion, Transições, Tipografia Cinética, Enquadramento/Câmera, Áudio/SFX e O que Evitar).
-
-A partir daí, **todo vídeo novo criado no FrameCraft consulta automaticamente o seu `motion-playbook.md`** + a skill `antialgorithm` (para manter criatividade alta sem repetir clichês).
 
 ---
 
-## Comandos úteis (opcionais)
+## Como usar (3 passos)
+
+### 1. Coloque os vídeos na pasta do estilo
+- **Arquivo local:** arraste `.mp4`, `.mov` ou `.webm` direto para `references/<estilo>/` (ex.: `references/musicas/`).
+- **Por link (Instagram, YouTube, TikTok):** mande os links no chat dizendo qual estilo é, ou rode:
+  ```powershell
+  .\.venv\Scripts\python.exe scripts/ref_library.py fetch "<URL>" --style musicas
+  ```
+  > **Se algum link for barrado (ex.: Instagram pedindo login):** o erro fica isolado em `references/<estilo>/_pendentes_manual.md` (fora do Git) sem travar os demais links, e o agente te avisa para você salvar o `.mp4` manualmente depois.
+
+### 2. Peça no chat para estudar o estilo
+> *"Estuda os vídeos novos que estão em `references/musicas/` e registra o aprendizado no `references/musicas/playbook.md`."*
+
+O agente assiste aos vídeos (`watch` + `rea-video`), resume em português o que cada referência faz de melhor e consolida os padrões que você aprovar no `playbook.md` daquela pasta.
+
+### 3. Na hora de criar um vídeo
+Quando você pedir uma edit/vídeo daquele estilo, o FrameCraft consulta automaticamente `references/<estilo>/playbook.md` + `references/motion-playbook.md` + `antialgorithm` (para manter criatividade sem repetir clichês).
+
+---
+
+## Comandos úteis
 
 ```powershell
-# Ver quais vídeos em inbox/ ainda não foram estudados e quais fichas já existem:
+# Ver todos os estilos, vídeos pendentes e eventuais links barrados:
 .\.venv\Scripts\python.exe scripts/ref_library.py status
 
-# Baixar uma referência por URL direto para references/inbox/:
-.\.venv\Scripts\python.exe scripts/ref_library.py fetch "<URL>" --name estilo-apple-kinetic
+# Filtrar por um estilo específico:
+.\.venv\Scripts\python.exe scripts/ref_library.py status --style musicas
 ```
 
-> **Guia completo:** veja exemplos de prompts para pedir à IA para analisar vídeos, focar em técnicas específicas e combinar com o `antialgorithm` em [`docs/06-referencias-e-criatividade.md`](../docs/06-referencias-e-criatividade.md).
-> **Privacidade e Git:** todos os vídeos em `references/inbox/` e imagens de cache ficam **fora do Git** (`.gitignore`). Apenas os arquivos de conhecimento (`.md`) ficam salvos no repositório.
+> **Guia completo:** veja exemplos de prompts e integração com `antialgorithm`, `reanimate`, `motionmaxxing`, `librosa` e `Manim` em [`docs/06-referencias-e-criatividade.md`](../docs/06-referencias-e-criatividade.md).
+> **Privacidade e Git:** vídeos (`.mp4`/`.mov`/`.webm`), `_pendentes_manual.md` e `.cache/` ficam **fora do Git** (`.gitignore`). Apenas os `playbook.md` (texto leve) são versionados.
 > **Direitos autorais:** vídeos de referência servem exclusivamente para **estudo de estilo, ritmo, motion e edição**. Nunca reutilize trechos protegidos em vídeos públicos sem licença compatível ou autorização.

@@ -36,7 +36,7 @@ projects/divulgacao-semana-tech/
 
 - **Briefing / roteiro:** você pode digitar direto no chat do Antigravity **ou** salvar um arquivo `projects/<nome>/work/briefing.md` com tema, datas, local, público e objetivo.
 - **Imagens, prints, slides ou fotos do evento:** salve em `projects/<nome>/assets/`.
-- **Referência de estilo ou ritmo (opcional):** salve um vídeo curto ou print em `projects/<nome>/references/` (para referência pontual deste vídeo) **ou** na Biblioteca Viva em `references/inbox/` para o FrameCraft aprender de forma permanente no `references/motion-playbook.md` (veja o guia completo em [06 — Referências, Análise por IA e Criatividade](06-referencias-e-criatividade.md)). Você pode baixar um vídeo de referência do YouTube diretamente com o `yt-dlp` da `.venv`:
+- **Referência de estilo ou ritmo (opcional):** salve um vídeo curto ou print em `projects/<nome>/references/` (para referência pontual deste vídeo) **ou** na pasta do estilo dentro da Biblioteca Viva em `references/<estilo>/` (ex.: `references/musicas/`) para o FrameCraft aprender de forma permanente no `playbook.md` daquele estilo (veja o guia completo em [06 — Referências, Análise por IA e Criatividade](06-referencias-e-criatividade.md)). Você pode baixar um vídeo de referência do YouTube diretamente com o `yt-dlp` da `.venv`:
   ```powershell
   # Vídeo completo como referência de estilo/ritmo (para análise com watch / rea-video):
   .\.venv\Scripts\yt-dlp.exe -f "bv*[ext=mp4]+ba[ext=m4a]/b[ext=mp4]" --merge-output-format mp4 -o "projects/<nome>/references/%(title)s.%(ext)s" "<URL_DO_YOUTUBE>"

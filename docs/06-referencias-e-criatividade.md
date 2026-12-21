@@ -21,31 +21,32 @@ flowchart TD
 
 ---
 
-## 📚 Parte 1 — Biblioteca Viva de Referências (`references/`)
+## 📚 Parte 1 — Biblioteca Viva de Referências / Palácio Mental (`references/`)
 
-Em vez de mandar um vídeo de referência uma única vez e perder o aprendizado quando o chat acaba, o FrameCraft organiza suas referências em **3 estágios**:
+A organização é simples e sem burocracia: **1 pasta por estilo** dentro de `references/`, mantendo os vídeos e o aprendizado daquele estilo sempre juntos (sem misturar edits musicais com aulas técnicas):
 
 ```text
 references/
-├── inbox/                    ← 1. Onde você solta vídeos (.mp4/.mov/.webm) ou baixa links
-├── studies/                  ← 2. Fichas técnicas geradas pela IA (1 arquivo .md por vídeo)
-│   └── _template-estudo.md
-└── motion-playbook.md        ← 3. Repertório consolidado que a IA lê antes de todo vídeo novo
+├── motion-playbook.md        ← Regras gerais (valem para qualquer vídeo)
+├── musicas/                  ← Pasta de um estilo: vídeos (.mp4) + playbook.md juntos
+│   ├── *.mp4                 (ignorados no Git)
+│   └── playbook.md           (aprendizado consolidado desse estilo, salvo no Git)
+└── <outro-estilo>/           ← Crie quantas pastas quiser (ex.: explicativos/, anuncios/)
 ```
 
-### Passo 1 — Coloque os vídeos que você quer que a IA estude
+### Passo 1 — Coloque os vídeos na pasta do estilo
 
-Você tem **duas formas** de alimentar a biblioteca:
+Você tem **duas formas** de alimentar uma pasta de estilo:
 
-1. **Arrastar arquivos locais:** salve qualquer `.mp4`, `.mov` ou `.webm` dentro de `references/inbox/` (ex.: `references/inbox/reel-tipografia-rapida.mp4`).
-2. **Mandar o link direto no chat** (YouTube, Instagram, TikTok etc.) — a IA baixa automaticamente para `references/inbox/` usando o `yt-dlp` local. Se preferir baixar pelo terminal:
+1. **Arrastar arquivos locais:** salve qualquer `.mp4`, `.mov` ou `.webm` direto em `references/<estilo>/` (ex.: `references/musicas/`).
+2. **Mandar os links direto no chat** (Instagram, YouTube, TikTok etc.) dizendo qual estilo é — a IA baixa automaticamente usando o `yt-dlp` local. Se preferir baixar pelo terminal:
    ```powershell
-   .\.venv\Scripts\python.exe scripts/ref_library.py fetch "<URL_DO_VIDEO>" --name estilo-tipografia
+   .\.venv\Scripts\python.exe scripts/ref_library.py fetch "<URL_DO_VIDEO>" --style musicas
    ```
    > **E se o Instagram (ou outra plataforma) barrar o link?**
-   > O FrameCraft **isola o erro automaticamente** sem interromper outros downloads: ele avisa no chat que aquele link não pôde ser baixado e registra o endereço + nome sugerido em `references/inbox/_pendentes_manual.md` (ignorado pelo Git) para você colocar o `.mp4` manualmente depois.
+   > O FrameCraft **isola o erro automaticamente** sem interromper os demais downloads: ele avisa no chat que aquele link não pôde ser baixado e registra o endereço + nome sugerido em `references/<estilo>/_pendentes_manual.md` (ignorado pelo Git) para você colocar o `.mp4` manualmente depois.
 
-Para ver a qualquer momento quais vídeos estão esperando análise, quais fichas já foram criadas e se existe algum link barrado aguardando envio manual:
+Para ver a qualquer momento todos os estilos, vídeos pendentes e links barrados:
 
 ```powershell
 .\.venv\Scripts\python.exe scripts/ref_library.py status
@@ -59,50 +60,45 @@ Basta conversar normalmente no chat do **Google Antigravity** (com a pasta do Fr
 
 #### Exemplos práticos do que mandar no chat:
 
-* **Analisar todos os vídeos novos que você colocou na pasta:**
-  > *"Coloquei 3 vídeos novos em `references/inbox/`. Estuda todos eles, gera as fichas técnicas e me diz o que vale colocar no meu `motion-playbook.md`."*
+* **Analisar todos os vídeos de um estilo:**
+  > *"Estuda os vídeos que estão em `references/musicas/`, me mostra o que cada um faz bem e atualiza o `references/musicas/playbook.md`."*
 
-* **Mandar um link direto para baixar e aprender:**
-  > *"Baixa e analisa esse vídeo como referência: https://... — gostei muito da forma como o texto entra e das transições entre as telas. Extrai o que dá para replicar no FrameCraft."*
+* **Mandar links só para baixar primeiro (sem analisar ainda):**
+  > *"Baixa esses 3 links para `references/musicas/` e aguarda minhas próximas ordens."*
 
 * **Focar só no que você gostou (e descartar o resto):**
-  > *"Estuda `references/inbox/anuncio-app.mp4`, mas foca só no gancho dos primeiros 3 segundos e nos efeitos sonoros. Ignora as cores porque vou usar a minha marca."*
+  > *"Estuda `references/musicas/ig-DhLsyomBXJf.mp4`, mas foca só na tipografia sincronizada no beat e nas transições."*
 
 * **Comparar duas referências diferentes:**
-  > *"Compara os dois vídeos que coloquei em `references/inbox/` e me diz qual ritmo de corte e tipo de animação combina melhor com Reels técnicos de 30 segundos."*
+  > *"Compara os vídeos de `references/musicas/` e me diz qual ritmo de corte e tipo de animação funciona melhor para uma edit de 20 segundos."*
 
-* **Aprender e já salvar direto no playbook (sem esperar confirmação):**
-  > *"Estuda os vídeos pendentes em `references/inbox/`, cria as fichas em `references/studies/` e já incorpora os melhores padrões de motion e tipografia no `references/motion-playbook.md`."*
-
-> **Dica de ouro:** sempre que possível, diga **em 1 frase o que chamou sua atenção** no vídeo (ex.: *"achei o movimento dos cards muito fluido"*, *"curti o silêncio antes do impacto"*, *"gostei de como os números crescem"*). Isso faz a IA extrair exatamente a técnica que importa para o seu estilo.
+> **Dica de ouro:** sempre que possível, diga **em 1 frase o que chamou sua atenção** no vídeo (ex.: *"achei a letra entrando no beat muito forte"*, *"curti o silêncio antes do impacto"*). Isso faz a IA extrair exatamente a técnica que importa para o seu estilo.
 
 ---
 
 ### Passo 3 — O que a IA analisa nos bastidores
 
-Quando você pede para estudar um vídeo, a IA combina as skills **`watch`**, **`rea-video`** e **`reference-library`** para fazer uma engenharia reversa completa:
+Quando você pede para estudar um vídeo, a IA combina as skills **`watch`** (assistindo ao vídeo completo via Gemini ou quadros locais), **`rea-video`** e **`reference-library`**:
 
-| Dimensão analisada | O que a IA extrai para a ficha (`references/studies/<slug>.md`) |
+| Dimensão analisada | O que a IA extrai para o `playbook.md` do estilo |
 | :--- | :--- |
-| **1. Gancho (0–3s)** | O que prende o olhar no primeiro segundo (movimento imediato, contraste, quebra de padrão, pergunta visual). |
-| **2. Ritmo e cortes** | Duração média de cada plano/cena, cadência de estímulos, uso de pausas dramáticas. |
-| **3. Física e coreografia** | Sensação das curvas (*springs* secos vs. elásticos, desaceleração longa, *stagger* entre elementos, antecipação). |
-| **4. Transições** | *Match cuts*, *morphs* de forma/card, *wipes* direcionais, cortes secos na batida. |
-| **5. Tipografia e layout** | Hierarquia de escala/peso, espaço negativo, alinhamento, revelação palavra por palavra vs. bloco inteiro. |
-| **6. Câmera e profundidade** | Zooms motivados, *parallax* em camadas, perspectiva/3D, foco seletivo. |
-| **7. Áudio e SFX** | Quais movimentos recebem *whoosh*, clique, impacto ou *riser* — e onde o som fica propositalmente limpo. |
-| **8. Receita FrameCraft** | Como traduzir aquilo em código 60fps determinístico (`f(t)`, HyperFrames + PromptMotion + `real-sfx` / Earshot MCP). |
+| **1. Gancho (0–3s)** | O que prende o olhar no primeiro segundo (movimento imediato, contraste, quebra de padrão). |
+| **2. Ritmo e cortes** | Duração média de cada plano/cena, cadência de estímulos, cortes no beat. |
+| **3. Física e coreografia** | Sensação das curvas (*springs* secos vs. elásticos, desaceleração longa, *stagger*, antecipação). |
+| **4. Transições** | *Match cuts*, *morphs*, *wipes* direcionais, zooms rápidos, cortes secos na batida. |
+| **5. Tipografia e layout** | Hierarquia de escala/peso, destaque palavra por palavra, espaço negativo, alinhamento. |
+| **6. Câmera e efeitos** | Zooms motivados, *parallax*, *glow*, *shakes* sutis, perspectiva/3D. |
+| **7. Áudio e SFX** | Sincronia com o beat (`librosa`), onde entram impactos/whooshes e onde o som respira limpo. |
+| **8. Receita FrameCraft** | Como traduzir tudo em 60fps determinístico (HyperFrames + GSAP + `librosa` + `real-sfx`/Earshot). |
 
 ---
 
-### Passo 4 — Como o aprendizado vira memória permanente (`motion-playbook.md`)
+### Passo 4 — Como o aprendizado vira memória permanente (`playbook.md`)
 
-1. Depois de gerar a ficha detalhada em `references/studies/<slug>.md`, a IA te mostra um **resumo curto em português** com as técnicas descobertas.
-2. Você escolhe o que quer guardar (ex.: *"salva o padrão de transição e o ritmo de tipografia, mas não salva o zoom exagerado"*).
-3. A IA atualiza [`references/motion-playbook.md`](../references/motion-playbook.md) nas seções certas — incluindo a seção **🚫 O que Evitar**, que é tão valiosa quanto o que copiar.
-4. A partir daí, **todo vídeo novo que você criar no FrameCraft já nasce consultando esse playbook automaticamente**, sem precisar re-assistir os MP4s antigos.
-
-> **Manutenção rápida:** você pode abrir [`references/motion-playbook.md`](../references/motion-playbook.md) a qualquer momento para editar manualmente ou pedir no chat: *"revisa meu `motion-playbook.md`, remove o que estiver repetido e destaca minhas 5 técnicas favoritas"*.
+1. Depois de assistir aos vídeos, a IA te mostra um **resumo curto em português** com as técnicas descobertas.
+2. Você escolhe o que quer guardar (ex.: *"salva o ritmo de letra e as transições, mas não usa shake exagerado"*).
+3. A IA consolida tudo no **`references/<estilo>/playbook.md`** (incluindo a seção **🚫 O que Evitar** e a tabela de vídeos estudados).
+4. A partir daí, **todo vídeo novo daquele estilo carrega automaticamente esse `playbook.md`** (somado ao `motion-playbook.md` geral), sem precisar re-assistir os MP4s antigos.
 
 ---
 
@@ -139,7 +135,7 @@ Além da Biblioteca Viva e do `antialgorithm`, o FrameCraft agora integra **6 fe
 | :--- | :--- | :--- |
 | **`motionmaxxing`** | Reels, promos, *launch films* e anúncios com acabamento de estúdio no **HyperFrames + GSAP** (curvas medidas + gates de qualidade). | *"Aplica o padrão do `motionmaxxing` nesse Reels para refinar as curvas, timing e contraste antes do render."* |
 | **`LottieFiles/motion-design-skill`** | Qualquer animação de UI, cards ou tipografia que precisa de peso, antecipação e zero "cara de robô". | *"Revisa as entradas da cena 2 com os 7 princípios da `motion-design-skill` para ficar mais fluido."* |
-| **`reanimate`** | Quando você quer **clonar um movimento específico** de um vídeo, GIF ou site quadro a quadro em código GSAP/CSS. | *"Usa o `reanimate` para replicar a transição de 00:02 a 00:05 de `references/inbox/ref.mp4` com o meu texto."* |
+| **`reanimate`** | Quando você quer **clonar um movimento específico** de um vídeo, GIF ou site quadro a quadro em código GSAP/CSS. | *"Usa o `reanimate` para replicar a transição de 00:02 a 00:05 de `references/musicas/ig-DhLsyomBXJf.mp4` com o meu texto."* |
 | **`huashu-art-motion`** | Vídeos explicativos estilo **Vox, Kurzgesagt, Whiteboard** ou estéticas artísticas (nanquim, Bauhaus, editorial) — sempre renderizados no **HyperFrames**. | *"Usa uma gramática estilo Vox do `huashu-art-motion` dentro do HyperFrames para explicar esse conceito."* |
 | **`librosa` (`scripts/detect_beats.py`)** | Travar cortes, zooms, transições e palavras exatamente no BPM e batidas da música de fundo. | *"Roda `detect_beats.py` na trilha em `assets/musica.mp3` e sincroniza os cortes principais nos compassos."* |
 | **`Manim` (`manim-inserts`)** | Fórmulas, gráficos, vetores, matrizes, algoritmos e provas estilo **3Blue1Brown** em 1080p 60fps compostos dentro do HyperFrames. | *"Cria uma cena no Manim animando essa função/grafo em 60fps e encaixa no segundo 10 da composição HyperFrames."* |
@@ -152,10 +148,9 @@ Além da Biblioteca Viva e do `antialgorithm`, o FrameCraft agora integra **6 fe
 
 | Caminho | Vai para o Git? | Por quê |
 | :--- | :---: | :--- |
-| `references/motion-playbook.md` | **Sim** | Memória leve em texto com seu repertório aprendido. |
-| `references/studies/*.md` | **Sim** | Fichas técnicas leves em Markdown (sem mídia pesada). |
-| `references/inbox/*` (`.mp4`, `.mov`, `.webm`) | **Não** | Ignorado no `.gitignore` para manter o repositório leve e evitar subir mídia de terceiros. |
-| `references/.cache/` | **Não** | Frames temporários extraídos durante a análise da IA. |
+| `references/motion-playbook.md` e `references/<estilo>/playbook.md` | **Sim** | Memória leve em texto com seu repertório aprendido por estilo. |
+| `references/<estilo>/*.mp4` (e `.mov`/`.webm`) | **Não** | Ignorado no `.gitignore` para manter o repositório leve e evitar subir mídia de terceiros. |
+| `references/<estilo>/_pendentes_manual.md` e `references/.cache/` | **Não** | Logs locais de links barrados e frames temporários de análise. |
 
 > [!WARNING]
-> **Direitos autorais:** vídeos colocados ou baixados em `references/inbox/` servem **exclusivamente para análise de estilo, ritmo, motion e design de som**. Nunca copie roteiros, marcas, músicas ou trechos de vídeo de terceiros para publicações sem licença compatível (ex.: Creative Commons) ou autorização expressa do autor.
+> **Direitos autorais:** vídeos colocados ou baixados em `references/` servem **exclusivamente para análise de estilo, ritmo, motion e design de som**. Nunca copie roteiros, marcas, músicas ou trechos de vídeo de terceiros para publicações sem licença compatível (ex.: Creative Commons) ou autorização expressa do autor.

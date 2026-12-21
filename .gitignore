@@ -21,10 +21,10 @@ projects/*
 !projects/.gitkeep
 !projects/_template/
 !projects/_template/**
-# Biblioteca Viva de Referências: versiona guias, fichas (.md) e motion-playbook.md; ignora mídias e cache
-references/inbox/*
-!references/inbox/.gitkeep
+# Biblioteca Viva de Referências (Palácio Mental): versiona guias e playbooks (.md); ignora mídias, cache e logs locais
 references/.cache/
+references/**/_pendentes_manual.md
+references/_pendentes_manual.md
 *.mp4
 *.mov
 *.mkv

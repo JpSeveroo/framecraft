@@ -111,14 +111,13 @@ Passo a passo:
 Use este prompt sempre que encontrar um vídeo com motion, edição ou ritmo que você quer que o FrameCraft **aprenda e leve para os próximos projetos** *(guia detalhado em [06 — Referências, Análise por IA e Criatividade](06-referencias-e-criatividade.md))*:
 
 ```text
-Quero alimentar minha Biblioteca Viva de Referências com [escolha: "os vídeos novos que coloquei em references/inbox/" OU "este link: [URL_DO_VIDEO]"].
+Quero alimentar minha Biblioteca Viva de Referências no estilo [ex.: musicas / explicativos / anuncios] com [escolha: "os vídeos que coloquei em references/[estilo]/" OU "estes links: [URL1 ; URL2]"].
 
-O que mais gostei nessa referência: [ex.: "transições rápidas sem exagero, tipografia gigante com ritmo de batida e entradas com física firme"].
+O que mais gostei nessas referências: [ex.: "transições no beat, tipografia gigante por palavra e cortes rápidos"].
 
 Passo a passo:
-1. Se eu mandei um link, baixe primeiro para references/inbox/ usando scripts/ref_library.py fetch.
-2. Estude o vídeo (usando watch + rea-video) e salve a ficha técnica estruturada em references/studies/<slug>.md.
-3. Me mostre um resumo curto em português do que esse vídeo faz bem (gancho, curvas de motion, transições, tipografia, câmera e SFX) e sugira o que vale incorporar no references/motion-playbook.md para os próximos vídeos.
+1. Se eu mandei links, baixe primeiro para references/[estilo]/ usando scripts/ref_library.py fetch --style [estilo] (se algum for barrado, apenas me avise e isole o erro).
+2. Estude os vídeos (usando watch + rea-video), me mostre um resumo curto em português do que cada um faz bem e sugira o que vale fixar no references/[estilo]/playbook.md.
 ```
 
 ---
@@ -139,7 +138,7 @@ Quero um visual realmente autoral — nada de card genérico de IA.
 ## (h) Clonar uma animação específica quadro a quadro (`reanimate`)
 
 ```text
-Quero recriar a animação de [descreva o trecho: ex. "entrada do card nos primeiros 4 segundos" ou "transição de texto em 00:12"] que está em [caminho do arquivo em references/inbox/... OU URL].
+Quero recriar a animação de [descreva o trecho: ex. "entrada do card nos primeiros 4 segundos" ou "transição de texto em 00:12"] que está em [caminho do arquivo em references/[estilo]/... OU URL].
 
 Use a skill reanimate para extrair o timing e as curvas de movimento quadro a quadro e trazer essa animação para a nossa composição no HyperFrames (adaptada com o meu texto e as cores de brand/channel-style.md).
 ```

@@ -97,17 +97,17 @@ cd framecraft
 
 ## 📥 Biblioteca Viva de Referências (`references/` + `yt-dlp`)
 
-Você pode acumular vídeos de referência para o FrameCraft **ir aprendendo** seu estilo de motion, ritmo e edição ao longo do tempo:
+Você pode acumular vídeos de referência para o FrameCraft **ir aprendendo** seu estilo — com **1 pasta por estilo** dentro de `references/` (ex.: `references/musicas/`, `references/explicativos/`):
 
-1. **Adicione vídeos:** arraste `.mp4`/`.mov`/`.webm` para `references/inbox/` ou baixe direto por URL com o helper local:
+1. **Adicione vídeos na pasta do estilo:** arraste `.mp4`/`.mov`/`.webm` direto para `references/<estilo>/` ou baixe por URL com o helper local:
    ```powershell
-   # Baixar referência direto para a Biblioteca Viva (references/inbox/):
-   .\.venv\Scripts\python.exe scripts/ref_library.py fetch "<URL_DO_VIDEO>" --name estilo-exemplo
+   # Baixar referência direto para a pasta do estilo (ex.: references/musicas/):
+   .\.venv\Scripts\python.exe scripts/ref_library.py fetch "<URL_DO_VIDEO>" --style musicas
 
-   # Conferir quais vídeos ainda não foram estudados:
+   # Conferir pendências de estudo por estilo:
    .\.venv\Scripts\python.exe scripts/ref_library.py status
    ```
-2. **Peça no chat para estudar:** diga *"estuda os vídeos novos em `references/inbox/` e atualiza meu `motion-playbook.md`"*. O agente gera a ficha técnica em `references/studies/<nome>.md` e incorpora os padrões aprovados em [`references/motion-playbook.md`](references/motion-playbook.md), que passa a ser consultado automaticamente nos próximos vídeos.
+2. **Peça no chat para estudar:** diga *"estuda os vídeos em `references/musicas/` e atualiza o `playbook.md` da pasta"*. O agente consolida os padrões aprovados em `references/<estilo>/playbook.md` (além das regras gerais em [`references/motion-playbook.md`](references/motion-playbook.md)), carregados automaticamente nos próximos vídeos daquele estilo.
 
 Para baixar uma referência pontual apenas para um projeto (ou um trecho específico para `raw/`):
 
@@ -150,15 +150,14 @@ framecraft/
 │   ├── 05-prompts-prontos.md              # Prompts prontos copiar-e-colar para o chat do Antigravity
 │   └── 06-referencias-e-criatividade.md   # Biblioteca Viva de Referências, análise por IA e antialgorithm
 │
-├── references/                            # Biblioteca Viva de Referências (guias, fichas e playbook versionados; vídeos ignorados)
-│   ├── README.md                          # Como alimentar e estudar referências
-│   ├── motion-playbook.md                 # Memória viva de padrões de motion, ritmo e SFX aprovados
-│   ├── inbox/                             # Solte aqui seus vídeos de referência (.mp4/.mov/.webm)
-│   └── studies/                           # Fichas técnicas (.md) extraídas de cada vídeo estudado
+├── references/                            # Biblioteca Viva de Referências (1 pasta por estilo; playbooks no Git, vídeos ignorados)
+│   ├── README.md                          # Como alimentar e estudar referências por estilo
+│   ├── motion-playbook.md                 # Memória geral de padrões de motion, ritmo e SFX
+│   └── musicas/                           # Exemplo de pasta de estilo (vídeos .mp4 ignorados + playbook.md versionado)
 ├── templates/                             # Templates base HyperFrames (16:9 e 9:16)
 ├── scripts/                               # Utilitários locais (setup, narração, SFX, beats, referências, cortes, legendas)
 │   ├── setup.ps1                          # Instalador reprodutível em 1 comando no Windows
-│   ├── ref_library.py                     # Gerencia references/inbox/ (status e download via yt-dlp)
+│   ├── ref_library.py                     # Gerencia references/<estilo>/ (status e download via yt-dlp)
 │   ├── detect_beats.py                    # Detecta BPM, batidas e picos da música com librosa (beat-sync 60fps)
 │   ├── narrate.py                         # Gemini Flash TTS (gemini-3.8-flash-tts) + fallback edge-tts (+ .srt)
 │   ├── fetch_sfx.py                       # Download CC0 (Openverse Freesound + Kenney.nl)
@@ -194,7 +193,7 @@ framecraft/
 | 🎥 | **[03 — Editar Gravação Própria (Cenário B)](docs/03-editar-gravacao.md)** | Quando você **já gravou câmera, tela ou cobertura** e quer decupagem automática, legendas, zooms, motions e áudio mixado. |
 | 🎙️ | **[04 — Narração e Efeitos Sonoros](docs/04-narracao-e-sfx.md)** | Como configurar Gemini Flash TTS (`gemini-3.8-flash-tts`), usar `edge-tts`, voz humana real, expandir `sfx/`, usar Earshot MCP e `real-sfx`. |
 | 💬 | **[05 — Biblioteca de Prompts Prontos](docs/05-prompts-prontos.md)** | Prompts prontos copiar-e-colar para mandar direto no chat do Google Antigravity. |
-| 🧠 | **[06 — Referências, Análise por IA e Criatividade](docs/06-referencias-e-criatividade.md)** | Como pedir para a IA estudar vídeos em `references/inbox/`, evoluir o `motion-playbook.md` e usar o `antialgorithm`. |
+| 🧠 | **[06 — Referências, Análise por IA e Criatividade](docs/06-referencias-e-criatividade.md)** | Como organizar pastas de estilo em `references/`, pedir para a IA estudar vídeos e usar `antialgorithm`, `motionmaxxing`, `librosa` e `Manim`. |
 
 ---
 
