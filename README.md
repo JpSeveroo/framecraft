@@ -11,7 +11,7 @@ Produza, anime e edite vídeos profissionais diretamente pelo chat do **Google A
   <img src="https://img.shields.io/badge/Custo-Zero_%7C_Open--Source-10B981?style=for-the-badge" alt="Custo Zero" />
   <img src="https://img.shields.io/badge/Render-1080p_60fps-8B5CF6?style=for-the-badge&logo=ffmpeg&logoColor=white" alt="1080p 60fps" />
   <img src="https://img.shields.io/badge/Python-3.12_%2B_uv-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python 3.12" />
-  <img src="https://img.shields.io/badge/Windows-PowerShell_5.1%2B-0078D4?style=for-the-badge&logo=windows&logoColor=white" alt="Windows" />
+  <img src="https://img.shields.io/badge/OS-Windows_%7C_macOS_%7C_Linux-0078D4?style=for-the-badge" alt="Windows, macOS e Linux" />
   <img src="https://img.shields.io/badge/License-MIT-F59E0B?style=for-the-badge" alt="MIT License" />
 </p>
 
@@ -19,7 +19,7 @@ Produza, anime e edite vídeos profissionais diretamente pelo chat do **Google A
   <a href="#-o-que-você-pode-criar">O que criar</a> •
   <a href="#-fluxo-de-produção">Fluxo</a> •
   <a href="#-arquitetura-da-stack">Arquitetura</a> •
-  <a href="#-início-rápido-windows">Início Rápido</a> •
+  <a href="#-início-rápido">Início Rápido</a> •
   <a href="#-mapa-de-pastas">Estrutura</a> •
   <a href="#-guias-completos">Guias</a> •
   <a href="#-roadmap">Roadmap</a> •
@@ -52,10 +52,10 @@ O **FrameCraft** reúne em um único workspace tudo o que você precisa para sai
 
 ```mermaid
 flowchart LR
-    A["📥 Entrada<br/>Briefing · raw/ · assets/<br/>references/ (yt-dlp)"] --> B["🧠 Orquestração<br/>Google Antigravity<br/>video-editor-method + watch/rea-video"]
-    B --> C["✂️ Decupagem & Voz<br/>faster-whisper · FFmpeg<br/>Gemini TTS / edge-tts"]
-    B --> D["🎞️ Motion 60fps<br/>HyperFrames + PromptMotion<br/>Three.js · Shot Director"]
-    C --> E["🔊 Mixagem -14 LUFS<br/>real-sfx + sfx/ CC0<br/>Earshot MCP"]
+    A["📥 Entrada<br/>Briefing · raw/ · assets/<br/>references/ (yt-dlp)"] --> B["🧠 Orquestração<br/>Google Antigravity<br/>video-editor-method · antialgorithm<br/>watch · rea-video"]
+    B --> C["✂️ Decupagem, Beats & Voz<br/>faster-whisper · librosa · FFmpeg<br/>Gemini TTS / edge-tts"]
+    B --> D["🎞️ Motion 60fps & Math<br/>HyperFrames · motionmaxxing<br/>PromptMotion · Manim · Three.js"]
+    C --> E["🔊 Mixagem -14 LUFS<br/>real-sfx · real-sound · sfx/ CC0<br/>Earshot MCP"]
     D --> E
     E --> F["🚀 Entrega Final<br/>projects/&lt;nome&gt;/renders/<br/>MP4 1080p 60fps + SRT"]
 ```
@@ -70,11 +70,13 @@ flowchart LR
 | **🎞️ Motion, Estilos & Matemática 60fps** | **HyperFrames** (`npx hyperframes`) · **`motionmaxxing`** · **`motion-design-skill`** (LottieFiles) · **`huashu-art-motion`** · **PromptMotion** (5 skills) · **`Manim`** (`manim-inserts`) · `threejs-*` · `shot-director` / `still-to-film` | Renderiza composições 1080p (`16:9` ou `9:16`) a 60fps determinísticos com curvas medidas profissionalmente, 7 princípios anti-robô, estilos artísticos/Vox/Kurzgesagt, 3D leve e cenas matemáticas estilo 3Blue1Brown. |
 | **✂️ Transcrição, Cortes & Beats** | **FFmpeg / FFprobe** · **`faster-whisper`** · **`librosa`** (`scripts/detect_beats.py`) · `scripts/transcribe.py`, `audit_cuts.py`, `apply_cuts.py`, `reframe.py`, `check_parado.py` | Transcreve fala em PT-BR palavra por palavra, remove silêncios/gaguejos, detecta BPM/batidas da música e aplica cortes sincronizados no ritmo. |
 | **🎙️ Narração por IA** | **`scripts/narrate.py`** — **Gemini Flash TTS (`gemini-3.8-flash-tts`)** (padrão via chave gratuita `.env`) + **fallback `edge-tts`** (sem API key, PT-BR + `.srt`) | Gera narrações expressivas em português brasileiro ou trabalha diretamente com voz humana real em `raw/`. |
-| **🔊 Efeitos Sonoros (SFX)** | **`scripts/fetch_sfx.py`** (Openverse Freesound CC0 + Kenney.nl CC0) · **`real-sfx`** (`from_hyperframes.py` + `mix.py`) · **Earshot MCP** (`earshot.exe mcp`) | Sincroniza efeitos sonoros reais quadro a quadro nas transições, cria foley/UI sob medida via MCP e normaliza em `-14 LUFS`. |
+| **🔊 Efeitos Sonoros (SFX)** | **`scripts/fetch_sfx.py`** (Openverse Freesound CC0 + Kenney.nl CC0) · **`real-sfx`** (`from_hyperframes.py` + `mix.py`) · **`real-sound`** · **Earshot MCP** (`earshot mcp`) | Sincroniza efeitos sonoros reais quadro a quadro nas transições, cria foley/UI e sound design completo via MCP e normaliza em `-14 LUFS`. |
 
 ---
 
-## 🚀 Início Rápido (Windows)
+## 🚀 Início Rápido
+
+### Windows (PowerShell 5.1+)
 
 ```powershell
 # 1. Instale os pré-requisitos (se ainda não tiver) e reabra o terminal:
@@ -88,6 +90,16 @@ cd framecraft
 .\scripts\setup.ps1
 
 # 4. Reinicie o Google Antigravity, abra esta pasta como workspace e comece a conversar no chat!
+```
+
+### macOS / Linux
+
+```bash
+# 1. Garanta git, node/npx, ffmpeg/ffprobe e uv instalados, clone o repo e rode o setup completo:
+git clone https://github.com/JpSeveroo/framecraft.git
+cd framecraft
+chmod +x scripts/setup.sh
+./scripts/setup.sh
 ```
 
 > [!IMPORTANT]
@@ -120,7 +132,7 @@ Para baixar uma referência pontual apenas para um projeto (ou um trecho especí
 ```
 
 > [!WARNING]
-> **Direitos autorais:** vídeos baixados em `references/` (ou `projects/<nome>/references/`) servem exclusivamente para **análise de estilo, ritmo e edição** pelas skills `watch`, `rea-video` e `reference-library` (os arquivos de vídeo ficam fora do Git via `.gitignore`, enquanto as fichas `.md` e o `motion-playbook.md` ficam versionados). Qualquer trecho reutilizado em vídeos públicos deve possuir **licença compatível** (ex.: Creative Commons) ou **autorização expressa** do autor.
+> **Direitos autorais:** vídeos baixados em `references/` (ou `projects/<nome>/references/`) servem exclusivamente para **análise de estilo, ritmo e edição** pelas skills `watch`, `rea-video` e `reference-library` (os arquivos de vídeo ficam fora do Git via `.gitignore`, enquanto o `playbook.md` de cada estilo e o `motion-playbook.md` ficam versionados). Qualquer trecho reutilizado em vídeos públicos deve possuir **licença compatível** (ex.: Creative Commons) ou **autorização expressa** do autor.
 
 ---
 
@@ -157,6 +169,7 @@ framecraft/
 ├── templates/                             # Templates base HyperFrames (16:9 e 9:16)
 ├── scripts/                               # Utilitários locais (setup, narração, SFX, beats, referências, cortes, legendas)
 │   ├── setup.ps1                          # Instalador reprodutível em 1 comando no Windows
+│   ├── setup.sh                           # Instalador reprodutível em 1 comando no macOS/Linux
 │   ├── ref_library.py                     # Gerencia references/<estilo>/ (status e download via yt-dlp)
 │   ├── detect_beats.py                    # Detecta BPM, batidas e picos da música com librosa (beat-sync 60fps)
 │   ├── narrate.py                         # Gemini Flash TTS (gemini-3.8-flash-tts) + fallback edge-tts (+ .srt)
@@ -225,7 +238,7 @@ O FrameCraft combina e adapta ferramentas abertas da comunidade — respeite a l
 | **[HyperFrames](https://hyperframes.studio/)** | Open-Source | Motor de composição, prévia interativa, auditoria WCAG/layout e renderização 60fps. |
 | **[PromptMotion](https://promptmotion.io/skills)** | CC0 / MIT / CC-BY | Skills de motion graphics 60fps (`motion-designer`, `kinetic-typography`, `launch-film`, `session-story`, `interactive-explainer`). |
 | **[Clipwing / real-sfx](https://github.com/Clipwing/skills)** | MIT / CC0 | Extração de momentos do HyperFrames e mixagem frame-exact em `-14 LUFS` (+ `uisfx` CC0). |
-| **[Leonxlnx / earshot](https://github.com/Leonxlnx/earshot)** | Open-Source | Geração e auditoria de efeitos sonoros sob medida via servidor MCP. |
+| **[Leonxlnx / earshot](https://github.com/Leonxlnx/earshot)** | Open-Source | Geração e auditoria de efeitos sonoros sob medida via servidor MCP + skill `real-sound` de sound design. |
 | **[Openverse](https://openverse.org/) & [Kenney.nl](https://kenney.nl/assets)** | CC0 1.0 | Efeitos sonoros reais livres para uso comercial e educacional sem atribuição obrigatória. |
 | **FFmpeg · `faster-whisper` · `yt-dlp` · `edge-tts` · `google-genai`** | Open-Source | Processamento de mídia, transcrição local, download de referências (`yt-dlp`, Unlicense) e síntese de voz. |
 
